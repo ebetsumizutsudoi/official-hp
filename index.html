@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>えべつの水を考える集い</title>
+<meta name="description" content="えべつの水を考える集いは、千歳川下流で水道水を取水する江別市の市民の視点から、半導体工場の進出に伴う水環境・PFASの問題について、行政・議会の動きや資料を整理し共有する市民グループです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --sub: #5f6b66;
+    --line: #dfeee8;
+    --green: #4fc5a1;
+    --green-dk: #2f9e7c;
+    --mint: #eef9f5;
+    --white: #ffffff;
+    --round: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "M PLUS Rounded 1c", sans-serif;
+    --sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+    --en: "Fredoka", "Zen Maru Gothic", sans-serif;
+    --header-h: 64px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 12px); }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--green);
+    line-height: 1.95;
+    font-size: 16px;
+    letter-spacing: .04em;
+    -webkit-text-size-adjust: 100%;
+  }
+  a { color: var(--green-dk); }
+  ul { padding-left: 1.2em; margin: 0; }
+  li + li { margin-top: .4em; }
+
+  /* ヘッダー */
+  .header {
+    position: sticky; top: 0; z-index: 10;
+    height: var(--header-h);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 20px;
+    background: var(--white);
+    box-shadow: 0 2px 0 rgba(0,0,0,.04);
+  }
+  .header-title {
+    font-family: var(--round); font-weight: 700;
+    font-size: 17px; color: var(--ink); text-decoration: none; letter-spacing: .12em;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .drop { width: 16px; height: 20px; flex: none; }
+  .nav ul { list-style: none; display: flex; gap: 6px; padding: 0; }
+  .nav li + li { margin-top: 0; }
+  .nav a {
+    display: block; color: var(--ink); text-decoration: none;
+    font-family: var(--round); font-weight: 700; font-size: 14px;
+    padding: 6px 14px; border-radius: 999px;
+  }
+  .nav a:hover { background: var(--green); color: #fff; }
+
+  .menu-btn {
+    display: none; width: 44px; height: 44px;
+    border: 0; background: none; padding: 0; cursor: pointer; position: relative;
+  }
+  .menu-btn span {
+    position: absolute; left: 11px; width: 22px; height: 2px; border-radius: 2px;
+    background: var(--ink); transition: transform .25s, opacity .25s;
+  }
+  .menu-btn span:nth-child(1) { top: 15px; }
+  .menu-btn span:nth-child(2) { top: 21px; }
+  .menu-btn span:nth-child(3) { top: 27px; }
+  .menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+  @media (max-width: 900px) {
+    .menu-btn { display: block; }
+    .nav {
+      position: fixed; inset: var(--header-h) 0 0 0; background: var(--green);
+      visibility: hidden; opacity: 0; transition: opacity .25s, visibility .25s;
+    }
+    .nav.open { visibility: visible; opacity: 1; }
+    .nav ul { flex-direction: column; gap: 12px; padding: 28px 24px; }
+    .nav a { background: #fff; padding: 14px 22px; font-size: 17px; }
+  }
+
+  /* ヒーロー */
+  .hero { padding: 56px 16px 24px; text-align: center; }
+  .en {
+    font-family: var(--en); font-weight: 600; letter-spacing: .02em;
+  }
+  .hero-en { color: #fff; font-size: clamp(24px, 5vw, 40px); margin: 0 0 18px; line-height: 1.2; }
+  .hero-card {
+    max-width: 880px; margin: 0 auto; background: #fff;
+    border-radius: 48px; padding: 64px 28px 56px;
+  }
+  .hero h1 {
+    font-family: var(--round); font-weight: 900;
+    font-size: clamp(34px, 7.5vw, 64px); letter-spacing: .22em;
+    line-height: 1.45; margin: 0 0 22px;
+  }
+  .hero-sub {
+    font-family: var(--round); font-weight: 700; letter-spacing: .2em;
+    font-size: clamp(14px, 2.4vw, 19px); margin: 0 0 30px;
+  }
+  .hero-text { max-width: 34em; margin: 0 auto; text-align: left; font-size: 15px; letter-spacing: .08em; }
+  .hero-text ul { list-style: none; padding: 0; margin: .4em 0; }
+  .hero-text li::before { content: "●"; margin-right: .2em; }
+
+  /* セクション */
+  main { max-width: 880px; margin: 0 auto; padding: 0 16px; }
+  section {
+    position: relative;
+    background: #fff; border-radius: 36px;
+    padding: 64px clamp(20px, 5vw, 56px) 44px;
+    margin: 56px 0 0;
+  }
+  .cap {
+    position: absolute; top: -26px; left: 50%; transform: translateX(-50%);
+    margin: 0; white-space: nowrap;
+    font-family: var(--en); font-weight: 600; font-size: 34px; line-height: 1;
+    color: #fff; -webkit-text-stroke: 7px var(--green); paint-order: stroke fill;
+    text-shadow: 0 0 0 var(--green);
+  }
+  .cap span { color: var(--green); -webkit-text-stroke: 0; }
+  h2 {
+    font-family: var(--round); font-weight: 900;
+    font-size: clamp(22px, 4vw, 28px); letter-spacing: .14em; text-align: center;
+    margin: 0 0 32px;
+  }
+  h3 {
+    font-family: var(--round); font-weight: 700; font-size: 19px; letter-spacing: .1em;
+    margin: 44px 0 14px; display: flex; align-items: baseline; gap: 10px;
+  }
+  .num { font-family: var(--en); font-weight: 600; color: var(--green); font-size: 34px; line-height: 1; }
+  p { margin: 0 0 1em; }
+  .note { font-size: 13px; color: var(--sub); }
+  .pill {
+    display: inline-block; background: var(--green); color: #fff;
+    font-family: var(--round); font-weight: 700; letter-spacing: .1em;
+    padding: 6px 22px; border-radius: 999px; font-size: 15px;
+  }
+
+  /* 数字で見る */
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 28px 0; }
+  .fact { background: var(--mint); border-radius: 24px; padding: 22px 22px 18px; }
+  .fact-num { font-family: var(--en); font-weight: 600; font-size: 34px; color: var(--green-dk); line-height: 1.2; }
+  .fact-num small { font-family: var(--round); font-size: 15px; margin-left: 2px; }
+  .fact p { font-size: 14px; margin: 6px 0 0; }
+
+  /* 年表 */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; justify-content: center; }
+  .filters button {
+    font-family: var(--round); font-weight: 700; font-size: 14px;
+    padding: 6px 16px; border: 2px solid var(--green); background: #fff;
+    border-radius: 999px; cursor: pointer; color: var(--green-dk);
+  }
+  .filters button[aria-pressed="true"] { background: var(--green); color: #fff; }
+  .timeline { list-style: none; padding: 0; border-left: 3px solid var(--line); margin-left: 8px; }
+  .timeline li { position: relative; padding: 0 0 22px 26px; margin: 0; }
+  .timeline li::before {
+    content: ""; position: absolute; left: -9.5px; top: 7px;
+    width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 3px solid var(--green);
+  }
+  .timeline li[data-cat="tsudoi"]::before { background: var(--green); }
+  .timeline time { display: block; font-family: var(--round); font-weight: 700; font-size: 14px; color: var(--green-dk); }
+  .tag { display: inline-block; font-size: 11px; padding: 0 9px; margin-left: 6px; background: var(--mint); border-radius: 999px; color: var(--sub); vertical-align: 1px; }
+  .timeline .where { font-size: 13px; color: var(--sub); }
+  .timeline li.hidden { display: none; }
+
+  /* Q&A */
+  details { background: var(--mint); border-radius: 20px; margin: 0 0 10px; }
+  summary { cursor: pointer; padding: 16px 48px 16px 22px; list-style: none; position: relative; font-weight: 700; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "Q"; font-family: var(--en); color: var(--green-dk); margin-right: 8px; }
+  summary::after {
+    content: "+"; position: absolute; right: 16px; top: 13px;
+    width: 26px; height: 26px; border-radius: 50%; background: var(--green); color: #fff;
+    text-align: center; line-height: 26px; font-weight: 700;
+  }
+  details[open] summary::after { content: "−"; }
+  details > div { padding: 0 22px 18px; font-size: 15px; }
+
+  /* 表 */
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border-bottom: 2px solid var(--line); padding: 10px 8px; text-align: left; vertical-align: top; }
+  th { font-family: var(--round); font-weight: 700; white-space: nowrap; color: var(--green-dk); }
+  td:first-child { white-space: nowrap; }
+
+  /* 資料 */
+  .docs { list-style: none; padding: 0; }
+  .docs li { margin: 0; padding: 12px 0; border-bottom: 2px solid var(--line); display: flex; gap: 14px; }
+  .docs time { flex: 0 0 6.8em; font-family: var(--en); font-size: 14px; color: var(--sub); padding-top: 1px; }
+  .docs a { color: var(--ink); text-decoration: none; }
+  .docs a:hover { color: var(--green-dk); text-decoration: underline; }
+  .center { text-align: center; }
+  .btn {
+    display: inline-block; padding: 14px 36px; margin: 4px 0 8px;
+    background: var(--green); color: #fff; text-decoration: none; border-radius: 999px;
+    font-family: var(--round); font-weight: 700; letter-spacing: .1em;
+  }
+  .btn:hover { background: var(--green-dk); }
+
+  .contact-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin: 0 0 16px; }
+
+  footer {
+    padding: 48px 24px 40px; text-align: center;
+    font-family: var(--round); font-weight: 700; font-size: 14px; color: #fff; letter-spacing: .12em;
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <a class="header-title" href="#top"><svg class="drop" viewBox="0 0 16 20" aria-hidden="true"><path d="M8 0C8 0 0 9 0 13.5A8 8 0 0 0 16 13.5C16 9 8 0 8 0Z" fill="#4fc5a1"/></svg>えべつの水を考える集い</a>
+  <button class="menu-btn" aria-label="メニュー" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  <nav class="nav" id="nav">
+    <ul>
+      <li><a href="#about">私たちについて</a></li>
+      <li><a href="#why">江別の水と千歳川</a></li>
+      <li><a href="#history">これまでの動き</a></li>
+      <li><a href="#qa">質問と回答</a></li>
+      <li><a href="#docs">資料</a></li>
+      <li><a href="#contact">お問い合わせ</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="hero" id="top">
+  <p class="hero-en en">Starting with Awareness</p>
+  <div class="hero-card">
+    <h1>えべつの水を<br>考える集い</h1>
+    <p class="hero-sub">〜 千歳川の下流で暮らす市民として 〜</p>
+    <div class="hero-text">
+      <p>半導体企業の進出に伴って千歳川流域の開発が進むことによる水環境への影響は、千歳川の下流で生活用水を取水している江別市においては、暮らしに与える影響が最も大きいと予想されます。私たちは、江別市および周辺地域に暮らす市民の視点から、</p>
+      <ul><li>江別におけるこれまでの動き</li><li>今後の課題と対話のあり方</li></ul>
+      <p>を整理し、科学・行政・市民の間で共有することを目指しています。</p>
+    </div>
+  </div>
+</div>
+
+<main>
+
+<section id="about">
+  <p class="cap en">About</p>
+  <h2>私たちについて</h2>
+  <p>千歳市に建設が進む次世代半導体工場（ラピダス社）の排水は、千歳市の下水処理場を経て千歳川へ放流される計画です。江別市は、その千歳川の下流で生活用水を取水しています。</p>
+  <p>半導体企業の進出に伴って千歳川流域の開発が進むことで、水環境への影響は、江別の暮らしに最も大きく表れると予想されます。「えべつの水を考える集い」は、江別市と周辺地域に暮らす市民が集まり、</p>
+  <ul>
+    <li>水道局の出前講座や勉強会で学ぶ</li>
+    <li>北海道・江別市に質問し、回答を記録して公開する</li>
+    <li>行政・議会の動きを追い、まとめて共有する</li>
+    <li>市民どうしで話し合う場をつくる</li>
+  </ul>
+  <p style="margin-top:1em">といった活動を2024年から続けています。</p>
+</section>
+
+<section id="why">
+  <p class="cap en">Water</p>
+  <h2>江別の水と千歳川</h2>
+  <p>行政の説明や北海道への質問の回答から、主な数字をまとめました。</p>
+  <div class="facts">
+    <div class="fact">
+      <div class="fact-num">約30<small>時間</small></div>
+      <p>工場の排水が江別市の取水口に届くまでの時間（下水処理場まで約半日＋千歳川の流下19時間）。江別市議会での市の説明より。</p>
+    </div>
+    <div class="fact">
+      <div class="fact-num">24,000<small>m³/日</small></div>
+      <p>工場の受水量（最大28,000m³/日）。上江別浄水場の最大取水量23,000m³/日を上回る規模。</p>
+    </div>
+    <div class="fact">
+      <div class="fact-num">50<small>ng/L</small></div>
+      <p>PFOS・PFOAの暫定目標値（合算）。工場の自社検査でこれを超えた場合、直ちに江別市へ連絡が入る体制とされています。</p>
+    </div>
+    <div class="fact">
+      <div class="fact-num">14,000<small>m³</small></div>
+      <p>工場の緊急貯留槽の容量（排水の約半日分）。基準を満たさない排水はここで止め、足りなければ操業停止とされています。</p>
+    </div>
+  </div>
+  <h3>PFAS（有機フッ素化合物）とは</h3>
+  <p>PFASは分解されにくく「永遠の化学物質」とも呼ばれる物質群です。そのうちPFOS・PFOAについては、2026年4月から水道の水質基準項目に格上げされ、江別市でも市内6か所の蛇口で年4回の検査が始まりました。工場ではPFOA・PFOS・PFHxS以外のPFASを含む薬剤を使う可能性があり、その種類はメーカーの機密として明らかにされていません。</p>
+  <p class="note">※ 数字・内容は、江別市議会での説明、および北海道への質問に対する回答（2025年）にもとづきます。最新の情報は各行政機関の発表をご確認ください。</p>
+</section>
+
+<section id="history">
+  <p class="cap en">Timeline</p>
+  <h2>これまでの動き</h2>
+  <div class="filters" role="group" aria-label="絞り込み">
+    <button type="button" data-filter="all" aria-pressed="true">すべて</button>
+    <button type="button" data-filter="tsudoi" aria-pressed="false">集いの活動</button>
+    <button type="button" data-filter="gov" aria-pressed="false">国・道</button>
+    <button type="button" data-filter="city" aria-pressed="false">江別市・市議会</button>
+    <button type="button" data-filter="other" aria-pressed="false">その他</button>
+  </div>
+  <ol class="timeline">
+    <li data-cat="gov"><time>2022年</time>ラピダス社設立（国策企業）<span class="tag">国・道</span></li>
+    <li data-cat="gov"><time>2023年</time>千歳市への進出が決定。北海道が誘致を主導し、インフラ整備に着手<span class="tag">国・道</span></li>
+    <li data-cat="city"><time>2023年7月</time>千歳市から、工場排水を千歳市下水道で受け入れ千歳川へ放流する計画との報告を、江別市が初めて受ける<span class="tag">江別市</span></li>
+    <li data-cat="tsudoi"><time>2024年5月11日</time>江別市水道局 出前講座（1回目）<span class="tag">集い</span></li>
+    <li data-cat="city"><time>2024年8月</time>北海道の安平川調査で暫定目標値を超えるPFASを検出。市が道へ、千歳川の継続調査・発生源の特定・確実な連絡体制の3点を要望<span class="tag">江別市</span></li>
+    <li data-cat="gov"><time>2024年12月2日</time>千歳市とラピダス社が、排水に関する協定を締結<span class="tag">国・道</span></li>
+    <li data-cat="tsudoi"><time>2024年12月20日</time>江別市水道局 出前講座（2回目）<span class="tag">集い</span></li>
+    <li data-cat="gov"><time>2025年1月30日</time>北海道とラピダス社が、水利用に関する協定を締結<span class="tag">国・道</span></li>
+    <li data-cat="tsudoi"><time>2025年3月27日</time>質問回答会（北海道庁・江別市水道部が出席）<span class="where">　会場：野幌公民館</span><span class="tag">集い</span></li>
+    <li data-cat="other"><time>2025年4月20日</time>勉強会「ラピダスと市民生活への影響」<span class="where">　主催：eまちづくり江別／会場：大麻公民館</span><span class="tag">その他</span></li>
+    <li data-cat="tsudoi"><time>2025年5月9日</time>江別市長とのタウンミーティング<span class="where">　会場：江別コミュニティーセンター</span><span class="tag">集い</span></li>
+    <li data-cat="tsudoi"><time>2025年6月3日</time>北海道への質問に対する回答（第2回）を受領<span class="tag">集い</span></li>
+    <li data-cat="tsudoi"><time>2025年7月11日</time>江別市長へ要望書を提出<span class="tag">集い</span></li>
+    <li data-cat="city"><time>2025年8月26日</time>江別市から要望書への回答<span class="tag">江別市</span></li>
+    <li data-cat="city"><time>2025年9月17日</time>江別市議会が北海道知事へ意見書を提出「ラピダス株式会社の半導体製造工場本格稼働に向けた有機フッ素化合物に関する積極的な情報開示と検査体制の充実を求める意見書」<span class="tag">市議会</span></li>
+    <li data-cat="other"><time>2025年10月17日</time>水道水中PFAS分析報告書（農民連食品分析センター）<span class="tag">その他</span></li>
+    <li data-cat="other"><time>2025年11月16日</time>北海道科学シンポジウム「半導体産業（ラピダス）と環境問題」<span class="where">　主催：日本科学者会議北海道支部／会場：札幌学院大学江別キャンパス</span><span class="tag">その他</span></li>
+    <li data-cat="gov"><time>2025年12月22日</time>講演「次世代半導体とほっかいどうの未来」<span class="where">　主催：北海道経済部／会場：江別市民会館</span><span class="tag">国・道</span></li>
+    <li data-cat="tsudoi"><time>2025年12月23日</time>北海道への質問に対する回答（第3回）を受領<span class="tag">集い</span></li>
+    <li data-cat="city"><time>2026年2月24日</time>市民からの陳情2件を市議会の常任委員会で審査、それぞれ一部採択（下記）<span class="tag">市議会</span></li>
+    <li data-cat="city"><time>2026年4月</time>PFOS・PFOAが水道の水質基準項目に。江別市で市内6か所・年4回の検査を開始<span class="tag">江別市</span></li>
+    <li data-cat="tsudoi"><time>2026年4月25日</time>「みんなで話そう江別の水のこと　〜これまでの活動ふりかえり交流会〜」<span class="where">　会場：江別市民交流プラザ ぷらっと</span><span class="tag">集い</span></li>
+  </ol>
+
+  <h3><span class="num">1</span>2026年2月 市民からの陳情と審査結果</h3>
+  <p><strong>経済建設常任委員会「ラピダス社排水の千歳川放流に対する市民不安の軽減を求めることについて」</strong><br>
+  千歳川から取水できなくなった場合に石狩東部の水道水を供給できるようにすること、上江別浄水場から石狩東部の配水エリアに送水できるようにすること、PFOS・PFOAの検査を年4回実施することは、すでに一定程度の設備・体制があるとして<strong>一部採択</strong>。札幌市水道局との緊急時連絡管のエリア拡大は、直ちに実現は難しいとして不採択。</p>
+  <p><strong>総務文教常任委員会「ラピダス社に関する諸課題の総合調整事務を行う部局を定めることについて」</strong><br>
+  排水に対する市の考え方を明確にすること、経過や対策を市のホームページで一元的に公開することは<strong>一部採択</strong>。総合調整を危機対策部門で行うことは不採択。</p>
+
+  <h3><span class="num">2</span>北海道議会での主な質問</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>時期</th><th>会派</th><th>質問内容</th></tr></thead>
+    <tbody>
+      <tr><td>2024年6月</td><td>民主系</td><td>ラピダス進出に伴うPFASの環境影響と水質監視体制</td></tr>
+      <tr><td>2024年9月</td><td>自民党</td><td>工場排水処理の安全性と、北海道としての監視・規制のあり方</td></tr>
+      <tr><td>2024年12月</td><td>共産党</td><td>PFASの健康リスクと道内河川・水道水への影響、排水管理強化の必要性</td></tr>
+      <tr><td>2025年2月</td><td>立憲系</td><td>半導体産業誘致と環境リスクの両立、PFAS測定体制と情報公開</td></tr>
+      <tr><td>2025年3月</td><td>無所属</td><td>道とラピダスの協定について</td></tr>
+      <tr><td>2025年6月</td><td>共産党</td><td>稼働を前提としたPFAS排出の想定と千歳川水系への影響評価</td></tr>
+      <tr><td>2025年6月</td><td>立憲系</td><td>PFASに係る道の環境への対応</td></tr>
+      <tr><td>2025年9月</td><td>無所属</td><td>PFASに関する国基準と北海道独自基準の必要性、水道水の安全性</td></tr>
+      <tr><td>2025年9月</td><td>立憲系</td><td>今後の道のPFAS調査／道とラピダスの協定書</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="qa">
+  <p class="cap en">Q &amp; A</p>
+  <h2>北海道への質問と回答</h2>
+  <p>2025年3月27日の質問回答会での、北海道からの回答の一部です（集いによる聞き取りのまとめ）。全文は資料の「質疑応答まとめ1〜3」をご覧ください。</p>
+
+  <details>
+    <summary>規制されているPFAS（PFOA・PFOS・PFHxS）は使わないのか？</summary>
+    <div>ラピダス社からは「使用しない」との回答があった。それ以外のPFASは現像液などに含まれるが、種類はメーカーの機密情報のため不明。専用配管で全量回収し、道内の業者が高温で焼却処理するとしている。</div>
+  </details>
+  <details>
+    <summary>排水はなぜ千歳川に流れるのか？</summary>
+    <div>工場は苫小牧の工業用水（安平川）から取水するが、千歳市の公共下水道の事業計画区域内に立地するため、排水は千歳市の下水処理施設を経由して千歳川に放流される。他の企業も同じルールに従っている。</div>
+  </details>
+  <details>
+    <summary>排水を外に出さない「クローズドシステム」は採用できないのか？</summary>
+    <div>排水を工場内で循環させ外に出さない仕組みだが、経済的に見合わないため採用しない、との回答。費用については道も把握していない。</div>
+  </details>
+  <details>
+    <summary>工場の排水の検査はどれくらいの頻度で行うのか？</summary>
+    <div>ラピダス社が自社の測定装置で、PFOA・PFOS・PFHxSを月1回、工場敷地内（下水放流前と放流水槽内）で検査し、協定にもとづき道へ報告する。千歳川は道がゆめみ野・根志越橋・源武橋などで検査し、ホームページで公開している。</div>
+  </details>
+  <details>
+    <summary>江別市はラピダス社と協定を結んでいるのか？</summary>
+    <div>下水道に関する協定はラピダス社と千歳市の間で結ばれている。江別市とは結んでいない。</div>
+  </details>
+  <details>
+    <summary>健康被害や環境被害が出た場合、費用は誰が負担するのか？</summary>
+    <div>万が一の場合は原因を究明し、責任の主体を含めて検討する。工場に起因する場合は、協定にもとづきラピダス社が直ちに必要な措置を講じ、損害を賠償することになる、との回答。</div>
+  </details>
+  <details>
+    <summary>江別市民への直接の説明は実現するのか？</summary>
+    <div>道からは「どのような要望が、江別市民のどれくらいの人からあるのか教えてほしい」との回答だった。</div>
+  </details>
+</section>
+
+<section id="docs">
+  <p class="cap en">Archive</p>
+  <h2>資料</h2>
+  <p>これまでに集めた資料・記録は、Google ドライブで公開しています。</p>
+  <p class="center"><a class="btn" href="https://drive.google.com/drive/folders/1_0cF5ttwsxQL0vMqanwPZEjmlTF1KWG9?usp=sharing" target="_blank" rel="noopener">共有資料フォルダを開く</a></p>
+
+  <h3><span class="num">1</span>集いの記録</h3>
+  <ul class="docs">
+    <li><time>2026.04.25</time><a href="https://drive.google.com/file/d/1vGWufeJqbJ2-aFWkDdaZaMhlE-bw-U0U/view" target="_blank" rel="noopener">時系列 2022–2026</a></li>
+    <li><time>2026.04.25</time><a href="https://drive.google.com/file/d/1O5cpdXkOaK2_pbOoDDTxrQR7Emiamko9/view" target="_blank" rel="noopener">まとめのまとめ：江別市議会での議論</a></li>
+    <li><time>2026.04.25</time><a href="https://drive.google.com/file/d/1J4JzQXWi3x2zmANy6sKmpjt_VvP9thaK/view" target="_blank" rel="noopener">道議会審議と江別市議会審議の記録</a></li>
+    <li><time>2026.04.25</time><a href="https://drive.google.com/file/d/1uIwSSvLvedBNAhpu4QixJ4D2oU9rE7j_/view" target="_blank" rel="noopener">水に関する概要図</a></li>
+    <li><time>2025.12.23</time><a href="https://drive.google.com/file/d/10uW2Ldtsx5F1M7TNauX4tCdCetXrknlo/view" target="_blank" rel="noopener">北海道に対する質疑応答まとめ 3</a></li>
+    <li><time>2025.08.26</time><a href="https://drive.google.com/file/d/11fqbq2Upj6ZPFgje-ahuIUEnkm6g8YaT/view" target="_blank" rel="noopener">江別市長あて要望書への回答</a></li>
+    <li><time>2025.07.11</time><a href="https://drive.google.com/file/d/1iIigf84hm08YfWws-LT1wpLBeUnyumO7/view" target="_blank" rel="noopener">江別市長あて要望書</a></li>
+    <li><time>2025.06.03</time><a href="https://drive.google.com/file/d/1vbPo4P9RDuXKXTFmNPogetfXKMCrVUsT/view" target="_blank" rel="noopener">北海道に対する質疑応答まとめ 2</a></li>
+    <li><time>2025.05.09</time><a href="https://drive.google.com/file/d/1mYE_SYCtJgQCvfFw9TkSF1icJxr6tLRp/view" target="_blank" rel="noopener">江別市長とのタウンミーティング</a></li>
+    <li><time>2025.03.27</time><a href="https://drive.google.com/file/d/16WtbmXVFnf5k_CAzgp4ffXToItPnSmM6/view" target="_blank" rel="noopener">北海道に対する質疑応答まとめ 1</a></li>
+  </ul>
+
+  <h3><span class="num">2</span>行政・議会の資料</h3>
+  <ul class="docs">
+    <li><time>2026.04.01</time><a href="https://drive.google.com/file/d/1JmNNB_mjXP2S099U2_WFOcLAZfiLYBDE/view" target="_blank" rel="noopener">えべつの水ガイド（2026年4月版）</a></li>
+    <li><time>2026.04</time><a href="https://drive.google.com/file/d/14BHYvXWvAFwsiEw-EAOpIS9iFrIwWxuB/view" target="_blank" rel="noopener">令和8年 江別市 水質基準項目 検査予定箇所図</a></li>
+    <li><time>2026.02.24</time><a href="https://drive.google.com/file/d/1XRoDcslgohpkNj_MVz1i--OBhBPboo6t/view" target="_blank" rel="noopener">陳情審査資料</a></li>
+    <li><time>2025.09.17</time><a href="https://drive.google.com/file/d/1iBbuUzqsEVUHETjXA-LkoJYwMSgZbFmd/view" target="_blank" rel="noopener">江別市議会 意見書（ラピダス社とPFAS）</a></li>
+    <li><time>2025.01.30</time><a href="https://drive.google.com/file/d/1V_3uKQasJu9iyaSa-p4bFklmsY23BmRk/view" target="_blank" rel="noopener">（北海道）Rapidus株式会社の水利用に関する協定締結について</a></li>
+    <li><time>2024.12.20</time><a href="https://drive.google.com/file/d/1tnxa0EfdT3Y7IXL47z8Mdl7Ou3kSa3Sm/view" target="_blank" rel="noopener">江別市水道局 出前授業 資料</a></li>
+    <li><time>2024.12.02</time><a href="https://drive.google.com/file/d/1TSsAKbHJ8Rae4b4TXoJdcQm0dZnRjlra/view" target="_blank" rel="noopener">千歳市水道局とラピダス社の排水に関する協定</a></li>
+    <li><time>—</time><a href="https://drive.google.com/file/d/1wb8Pba4YCuGinfyp1rUXObq0MX-4-72A/view" target="_blank" rel="noopener">千歳川における水質調査結果</a></li>
+  </ul>
+
+  <h3><span class="num">3</span>PFASについて</h3>
+  <ul class="docs">
+    <li><time>2026.04</time><a href="https://drive.google.com/file/d/1VXTfY0JHT37hrWTZYavViI2Aw3PXpGs5/view" target="_blank" rel="noopener">全日本民医連 PFAS研究の説明書（北海道版）</a></li>
+    <li><time>2025.12.22</time><a href="https://drive.google.com/file/d/1nuUMT8P7AXpwWqUI0u6Giq1kM-YvTX-b/view" target="_blank" rel="noopener">江別での道民向けセミナー資料</a></li>
+    <li><time>2025.11.16</time><a href="https://drive.google.com/file/d/1us29GUXYRrkq2_YkoKOT8Su54LULtvS8/view" target="_blank" rel="noopener">北海道科学シンポジウム「半導体産業（ラピダス）と環境問題（PFAS）」</a></li>
+    <li><time>2025.10.17</time><a href="https://drive.google.com/file/d/1fw3Ilrn4jHymt1l1w51Wfvl7kQRTRF33/view" target="_blank" rel="noopener">水道水中PFAS分析報告書（農民連食品分析センター）</a></li>
+  </ul>
+</section>
+
+<section id="contact">
+  <p class="cap en">Organizer</p>
+  <h2>お問い合わせ</h2>
+  <p>集いへの参加、資料についてのご質問など、お気軽にご連絡ください。</p>
+  <div class="contact-row"><span class="pill">お問い合わせ</span><a href="mailto:ebetsu.mizu.tsudoi@proton.me">ebetsu.mizu.tsudoi@proton.me</a></div>
+  <div class="contact-row"><span class="pill">主催</span><span>えべつの水を考える集い</span></div>
+</section>
+
+</main>
+
+<footer>
+  &copy; えべつの水を考える集い
+</footer>
+
+<script>
+  const btn = document.querySelector('.menu-btn');
+  const nav = document.getElementById('nav');
+  btn.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    nav.classList.toggle('open', !open);
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    btn.setAttribute('aria-expanded', 'false');
+    nav.classList.remove('open');
+  }));
+
+  const items = document.querySelectorAll('.timeline li');
+  document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.filters button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    const f = b.dataset.filter;
+    items.forEach(li => li.classList.toggle('hidden', f !== 'all' && li.dataset.cat !== f));
+  }));
+</script>
+</body>
+</html>
