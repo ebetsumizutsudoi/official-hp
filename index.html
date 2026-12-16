@@ -208,6 +208,24 @@
 
   .contact-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin: 0 0 16px; }
 
+
+  /* 問い */
+  .questions { padding-bottom: 52px; }
+  .questions .lead { text-align: center; }
+  .q-list { list-style: none; padding: 0; margin: 36px 0 32px; counter-reset: q; }
+  .q-list li {
+    counter-increment: q; margin: 0 0 14px;
+    display: flex; align-items: center; gap: 18px;
+    background: var(--mint); border-radius: 28px; padding: 22px 28px;
+    font-family: var(--round); font-weight: 700;
+    font-size: clamp(17px, 2.6vw, 21px); line-height: 1.7; letter-spacing: .08em;
+  }
+  .q-list li::before {
+    content: counter(q); flex: none; min-width: 1.1em; text-align: center;
+    font-family: var(--en); font-weight: 600; font-size: 44px; line-height: 1; color: var(--green);
+  }
+  @media (max-width: 600px) { .q-list li { padding: 18px 20px; gap: 14px; } .q-list li::before { font-size: 36px; } }
+
   footer {
     padding: 48px 24px 40px; text-align: center;
     font-family: var(--round); font-weight: 700; font-size: 14px; color: #fff; letter-spacing: .12em;
@@ -221,6 +239,7 @@
   <button class="menu-btn" aria-label="メニュー" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
   <nav class="nav" id="nav">
     <ul>
+      <li><a href="#questions">私たちの問い</a></li>
       <li><a href="#about">私たちについて</a></li>
       <li><a href="#why">江別の水と千歳川</a></li>
       <li><a href="#history">これまでの動き</a></li>
@@ -245,6 +264,19 @@
 </div>
 
 <main>
+
+<section id="questions" class="questions">
+  <p class="cap en">Questions</p>
+  <h2>私たちの問い</h2>
+  <p class="lead">千歳川の水を飲んで暮らす私たちが、いちばん大切にしたい問いです。</p>
+  <ol class="q-list">
+    <li>どうすれば流域住民の不安がなくなると思いますか？</li>
+    <li>どうすれば流域住民が安心して水を飲むことができると思いますか？</li>
+    <li>どうすれば流域住民とラピダス社で良い関係を作ることができると思いますか？</li>
+    <li>そして良い関係を継続させる為にはどうすればよいと思いますか？</li>
+  </ol>
+  <p class="lead">市民・行政・企業・研究者、立場をこえて一緒に考えたいと思っています。<br>あなたの考えを<a href="#contact">お聞かせください</a>。</p>
+</section>
 
 <section id="about">
   <p class="cap en">About</p>
