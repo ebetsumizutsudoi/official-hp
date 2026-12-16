@@ -314,6 +314,72 @@
     .acts-hub span { font-size: 13px; }
   }
 
+
+  /* 数字の図 */
+  .viz { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 28px 0 8px; }
+  .viz-card { margin: 0; background: var(--mint); border-radius: 26px; padding: 24px 26px 20px; }
+  .viz-card.wide { grid-column: 1 / -1; }
+  .viz-card figcaption { font-family: var(--round); font-weight: 700; font-size: 16px; margin: 0 0 16px; line-height: 1.5; }
+  .viz-big { font-size: 46px; color: var(--green-dk); line-height: 1; }
+  .viz-mid { font-size: 30px; color: var(--green-dk); line-height: 1; }
+  .viz-unit { font-size: 16px; color: var(--green-dk); margin-left: 2px; }
+  .viz-note { font-size: 13px; color: var(--sub); margin: 14px 0 0; line-height: 1.75; }
+
+  .route-nodes { position: relative; height: 46px; }
+  .node { position: absolute; top: 0; display: flex; flex-direction: column; align-items: flex-start; line-height: 1.3; }
+  .node b { font-family: var(--round); font-size: 14px; }
+  .node small { font-size: 11px; color: var(--sub); }
+  .node .dot { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid var(--green); margin-bottom: 4px; display: none; }
+  .node:nth-child(1) { left: 0; }
+  .node.mid { left: 38%; transform: translateX(-50%); align-items: center; }
+  .node.end { right: 0; align-items: flex-end; text-align: right; }
+  .route-bar { display: flex; height: 40px; border-radius: 999px; overflow: hidden; }
+  .seg { position: relative; display: flex; align-items: center; justify-content: center; color: #fff; font-family: var(--round); font-weight: 700; font-size: 14px; white-space: nowrap; }
+  .seg1 { width: 38%; background: #8fdcc3; color: var(--ink); }
+  .seg2 { width: 62%; background: var(--green-dk); }
+  .seg span { position: relative; z-index: 1; }
+  .wave { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .route-bar::after { content: ""; }
+
+  .bars { display: flex; flex-direction: column; gap: 14px; }
+  .bar-row { display: grid; grid-template-columns: 6.6em 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center; }
+  .bar-label { grid-row: 1 / 3; font-size: 12.5px; line-height: 1.4; }
+  .bar-track { display: flex; height: 22px; background: #fff; border-radius: 999px; overflow: hidden; }
+  .bar.main { background: var(--green-dk); }
+  .bar.ghost { background: repeating-linear-gradient(45deg, #8fdcc3 0 4px, #c9eee1 4px 8px); }
+  .bar.city { background: #7aa9c9; }
+  .bar-val { font-size: 12px; color: var(--sub); }
+  .bar-val b { font-family: var(--en); font-size: 18px; color: var(--ink); margin-right: 6px; }
+
+  .tank { display: flex; gap: 10px; align-items: stretch; height: 130px; }
+  .tank-box { flex: 1; border: 3px solid var(--green-dk); border-top-style: dashed; border-radius: 6px 6px 18px 18px; background: #fff; position: relative; overflow: hidden; }
+  .tank-fill { position: absolute; left: 0; right: 0; bottom: 0; height: 50%; background: var(--green); display: flex; align-items: center; justify-content: center; text-align: center; }
+  .tank-fill span { color: #fff; font-family: var(--round); font-weight: 700; font-size: 13px; line-height: 1.4; }
+  .tank-scale { display: flex; flex-direction: column; justify-content: space-between; font-size: 11px; color: var(--sub); }
+
+  .scale { padding: 64px 4px 0; }
+  .scale-track { position: relative; height: 16px; background: #f4c7c0; border-radius: 999px; }
+  .scale-safe { position: absolute; left: 0; top: 0; bottom: 0; background: #bfe9da; border-radius: 999px 0 0 999px; }
+  .scale-line { position: absolute; top: -10px; bottom: -10px; width: 3px; margin-left: -1.5px; background: var(--ink); }
+  .scale-line span { position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 12px; font-family: var(--round); font-weight: 700; }
+  .scale-line b { font-family: var(--en); font-size: 16px; }
+  .scale-pt { position: absolute; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; border: 3px solid #fff; }
+  .scale-pt.hi { background: #d9534f; }
+  .scale-pt.lo { background: var(--green-dk); }
+  .pt-label { position: absolute; bottom: calc(100% + 10px); white-space: nowrap; font-size: 11.5px; line-height: 1.35; }
+  .pt-label b { font-family: var(--en); font-size: 15px; }
+  .scale-pt.hi .pt-label { right: -6px; text-align: right; }
+  .scale-pt.lo .pt-label { left: -6px; }
+  .scale-ticks { display: flex; justify-content: space-between; font-family: var(--en); font-size: 11px; color: var(--sub); margin-top: 6px; }
+
+  @media (max-width: 680px) {
+    .viz { grid-template-columns: 1fr; }
+    .viz-card { padding: 22px 18px 18px; }
+    .seg { font-size: 12px; }
+    .seg2 span { white-space: normal; text-align: center; line-height: 1.2; padding: 0 6px; }
+    .node.mid { left: 38%; }
+  }
+
   footer {
     padding: 48px 24px 40px; text-align: center;
     font-family: var(--round); font-weight: 700; font-size: 14px; color: #fff; letter-spacing: .12em;
@@ -457,24 +523,65 @@
 <section id="why">
   <p class="cap en">Water</p>
   <h2>江別の水と千歳川</h2>
-  <p>行政の説明や北海道への質問の回答から、主な数字をまとめました。</p>
-  <div class="facts">
-    <div class="fact">
-      <div class="fact-num">約30<small>時間</small></div>
-      <p>工場の排水が江別市の取水口に届くまでの時間（下水処理場まで約半日＋千歳川の流下19時間）。江別市議会での市の説明より。</p>
-    </div>
-    <div class="fact">
-      <div class="fact-num">24,000<small>m³/日</small></div>
-      <p>工場の受水量（最大28,000m³/日）。上江別浄水場の最大取水量23,000m³/日を上回る規模。</p>
-    </div>
-    <div class="fact">
-      <div class="fact-num">50<small>ng/L</small></div>
-      <p>PFOS・PFOAの暫定目標値（合算）。工場の自社検査でこれを超えた場合、直ちに江別市へ連絡が入る体制とされています。</p>
-    </div>
-    <div class="fact">
-      <div class="fact-num">14,000<small>m³</small></div>
-      <p>工場の緊急貯留槽の容量（排水の約半日分）。基準を満たさない排水はここで止め、足りなければ操業停止とされています。</p>
-    </div>
+  <p>行政の説明や北海道への質問の回答から、主な数字を図にしました。</p>
+  <div class="viz">
+
+    <figure class="viz-card wide">
+      <figcaption><span class="viz-big en">約30</span><span class="viz-unit">時間</span>　工場の排水が、江別の取水口に届くまで</figcaption>
+      <div class="route">
+        <div class="route-nodes">
+          <div class="node"><span class="dot"></span><b>工場</b><small>千歳市</small></div>
+          <div class="node mid"><span class="dot"></span><b>下水処理場</b><small>千歳市</small></div>
+          <div class="node end"><span class="dot big"></span><b>江別市の取水口</b><small>上江別浄水場</small></div>
+        </div>
+        <div class="route-bar">
+          <div class="seg seg1"><span>約半日</span></div>
+          <div class="seg seg2"><svg class="wave" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q7.5 0 15 6 T30 6 T45 6 T60 6 T75 6 T90 6 T105 6 T120 6" fill="none" stroke="#fff" stroke-width="1.5" opacity=".25"/></svg><span>千歳川を流れて 19時間</span></div>
+        </div>
+      </div>
+      <p class="viz-note">異常があったときに対応する時間の余裕として、江別市議会で市が説明した数字です。</p>
+    </figure>
+
+    <figure class="viz-card">
+      <figcaption>1日に使う水の量（m³/日）</figcaption>
+      <div class="bars">
+        <div class="bar-row">
+          <span class="bar-label">工場の受水量</span>
+          <div class="bar-track"><div class="bar main" style="width:85.7%"></div><div class="bar ghost" style="width:14.3%"></div></div>
+          <span class="bar-val"><b>24,000</b><small>最大28,000</small></span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">上江別浄水場の<br>最大取水量</span>
+          <div class="bar-track"><div class="bar city" style="width:82.1%"></div></div>
+          <span class="bar-val"><b>23,000</b></span>
+        </div>
+      </div>
+      <p class="viz-note">工場1つで、江別市の浄水場を上回る量の水を使います（工場の水は苫小牧の工業用水・安平川から）。</p>
+    </figure>
+
+    <figure class="viz-card">
+      <figcaption>緊急貯留槽 <span class="viz-mid en">14,000</span><span class="viz-unit">m³</span></figcaption>
+      <div class="tank">
+        <div class="tank-box"><div class="tank-fill"><span>14,000m³<br>ためられる</span></div></div>
+        <div class="tank-scale"><span>排水 1日分</span><span>約半日分</span><span>0</span></div>
+      </div>
+      <p class="viz-note">基準を満たさない排水は貯留槽にためて、下水へ流すのを止めます。足りなくなれば操業を停止するとされています。</p>
+    </figure>
+
+    <figure class="viz-card wide">
+      <figcaption>PFOS・PFOAの濃度（合計、ng/L）</figcaption>
+      <div class="scale">
+        <div class="scale-track">
+          <div class="scale-safe" style="width:50%"></div>
+          <div class="scale-line" style="left:50%"><span>基準 <b>50</b></span></div>
+          <div class="scale-pt hi" style="left:95%"><span class="pt-label">安平川（源武橋）<br>2024年7月 <b>95</b></span></div>
+          <div class="scale-pt lo" style="left:2%"><span class="pt-label">同じ地点<br>2025年4月 <b>2.0</b></span></div>
+        </div>
+        <div class="scale-ticks"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+      </div>
+      <p class="viz-note">50ng/Lは水道の基準（2026年4月から水質基準）。工場の自社検査で排水がこれを超えたら、直ちに江別市へ連絡が入り、排水を止める体制とされています。安平川で基準を超えた原因は、まだ特定されていません。</p>
+    </figure>
+
   </div>
   <h3>PFAS（有機フッ素化合物）とは</h3>
   <p>PFASは分解されにくく「永遠の化学物質」とも呼ばれる物質群です。そのうちPFOS・PFOAについては、2026年4月から水道の水質基準項目に格上げされ、江別市でも市内6か所の蛇口で年4回の検査が始まりました。工場ではPFOA・PFOS・PFHxS以外のPFASを含む薬剤を使う可能性があり、その種類はメーカーの機密として明らかにされていません。</p>
