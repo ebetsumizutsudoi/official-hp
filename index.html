@@ -433,6 +433,16 @@
     .gauge { display: none; }
   }
 
+
+  /* 折りたたみ */
+  .fold { position: relative; }
+  .fold.closed { max-height: 900px; overflow: hidden; }
+  .fold.closed::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 140px;
+    background: linear-gradient(rgba(255,255,255,0), #fff); pointer-events: none;
+  }
+  .fold-btn { border: 0; cursor: pointer; font-size: 15px; margin-top: 8px; }
+
   footer {
     padding: 48px 24px 40px; text-align: center;
     font-family: var(--round); font-weight: 700; font-size: 14px; color: #fff; letter-spacing: .12em;
@@ -584,6 +594,7 @@
     <button type="button" data-filter="city" aria-pressed="false">江別市・市議会</button>
     <button type="button" data-filter="other" aria-pressed="false">その他</button>
   </div>
+  <div class="fold closed" id="history-fold">
   <ol class="timeline">
     <li data-cat="gov"><time>2022年</time>次世代半導体の国策企業が設立<span class="tag">国・道</span></li>
     <li data-cat="gov"><time>2023年</time>千歳市への進出が決定。北海道が誘致を主導し、インフラ整備に着手<span class="tag">国・道</span></li>
@@ -632,6 +643,8 @@
     </tbody>
   </table>
   </div>
+  </div>
+  <p class="center"><button type="button" class="btn fold-btn" aria-expanded="false" aria-controls="history-fold">続きを見る</button></p>
 </section>
 
 <section id="qa">
@@ -983,6 +996,23 @@
     months.forEach(k => { t += `<tr><td>${k.replace('-','.')}</td>` + S.map(s => { const f = s.d.find(d => d[0]===k); return `<td>${f ? f[1] : '−'}</td>`; }).join('') + '</tr>'; });
     t += '</tbody></table><p class="note">単位 ng/L。「−」はその月に調査なし。出典：北海道「千歳川におけるPFAS調査結果」（2026年10月分まで）</p>';
     document.getElementById('river-table').innerHTML = t;
+  })();
+  // これまでの動き：折りたたみ
+  (function(){
+    const fold = document.getElementById('history-fold'), btn = document.querySelector('.fold-btn');
+    if (!fold || !btn) return;
+    const set = open => {
+      fold.classList.toggle('closed', !open);
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? '閉じる' : '続きを見る';
+    };
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      set(open);
+      if (!open) document.getElementById('history').scrollIntoView({behavior: 'smooth'});
+    });
+    // 絞り込みを使ったら全部見せる
+    document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => set(b.dataset.filter !== 'all' || btn.getAttribute('aria-expanded') === 'true')));
   })();
 </script>
 </body>
