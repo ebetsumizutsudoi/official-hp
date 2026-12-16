@@ -1066,8 +1066,11 @@
       if (!open) document.getElementById('history').scrollIntoView({behavior: 'smooth'});
     });
     fold.addEventListener('scroll', () => fold.classList.toggle('at-end', fold.scrollTop + fold.clientHeight >= fold.scrollHeight - 4));
-    // 絞り込みを使ったら全部見せる
-    document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => set(b.dataset.filter !== 'all' || btn.getAttribute('aria-expanded') === 'true')));
+    // 絞り込みでは広げず、枠の先頭に戻すだけ
+    document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
+      fold.scrollTop = 0;
+      fold.classList.toggle('at-end', fold.scrollHeight <= fold.clientHeight + 4);
+    }));
   })();
 </script>
 </body>
