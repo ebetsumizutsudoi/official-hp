@@ -380,6 +380,59 @@
     .node.mid { left: 38%; }
   }
 
+
+  /* 江別の水の出どころ */
+  .source-bar { display: flex; gap: 3px; height: 54px; }
+  .src { display: flex; align-items: center; padding-left: 16px; color: #fff; font-size: 22px; }
+  .src-a { background: var(--green-dk); border-radius: 14px 4px 4px 14px; }
+  .src-b { background: #7aa9c9; border-radius: 4px 14px 14px 4px; }
+  .source-legend { display: grid; grid-template-columns: 1fr 2fr; gap: 3px; margin-top: 10px; font-size: 14px; line-height: 1.5; }
+  .source-legend small { color: var(--sub); font-size: 12.5px; }
+  .source-legend strong { color: var(--green-dk); }
+  .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .sw-a { background: var(--green-dk); } .sw-b { background: #7aa9c9; }
+
+  /* 千歳川のグラフ */
+  .cap-sub { font-family: var(--sans); font-weight: 400; font-size: 12.5px; color: var(--sub); }
+  .chart-wrap { display: flex; gap: 14px; align-items: stretch; }
+  .chart { flex: 1; min-width: 0; background: #fff; border-radius: 16px; padding: 10px 8px 4px; position: relative; }
+  .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .chart .grid { stroke: #e6ece9; stroke-width: 1; }
+  .chart .axis-t { font-size: 11px; fill: var(--sub); font-family: var(--sans); }
+  .chart .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .chart .line.main { stroke-width: 3; }
+  .chart .pt { stroke: #fff; stroke-width: 2; }
+  .chart .end-label { font-size: 11px; fill: var(--ink); font-family: var(--sans); }
+  .chart .own { fill: var(--ink); stroke: #fff; stroke-width: 2; }
+  .chart .hit { fill: transparent; cursor: pointer; }
+  .tip {
+    position: absolute; pointer-events: none; background: var(--ink); color: #fff; font-size: 12px; line-height: 1.5;
+    padding: 6px 10px; border-radius: 8px; white-space: nowrap; transform: translate(-50%, -115%); opacity: 0; transition: opacity .1s;
+  }
+  .tip.on { opacity: 1; }
+  .gauge { flex: 0 0 78px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; color: var(--sub); text-align: center; line-height: 1.3; }
+  .gauge-bar { position: relative; flex: 1; width: 20px; min-height: 160px; background: #fff; border: 2px solid var(--ink); border-radius: 6px; }
+  .gauge-fill { position: absolute; left: 0; right: 0; bottom: 0; background: var(--green); border-radius: 0 0 4px 4px; }
+  .gauge-std { position: absolute; top: -4px; left: 26px; font-size: 10.5px; color: var(--ink); white-space: nowrap; }
+  .gauge-max { position: absolute; bottom: -2px; left: 26px; font-size: 10.5px; color: var(--green-dk); white-space: nowrap; }
+  .gauge b { font-size: 13px; }
+  .chart-legend { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; }
+  .chart-legend li { margin: 0; display: flex; align-items: center; gap: 6px; }
+  .chart-legend i { display: inline-block; width: 18px; height: 3px; border-radius: 2px; }
+  .chart-legend li.main { font-weight: 700; }
+  .own-test { display: flex; gap: 10px; align-items: flex-start; background: #fff; border-radius: 14px; padding: 12px 16px; margin-top: 14px; font-size: 13.5px; line-height: 1.7; }
+  .own-mark { font-size: 16px; line-height: 1.5; }
+  .own-test b.en { font-size: 17px; }
+  .data-table { margin-top: 10px; background: transparent; }
+  .data-table summary { font-size: 13px; font-weight: 400; padding: 6px 0; color: var(--green-dk); }
+  .data-table summary::before, .data-table summary::after { content: none; }
+  .data-table table { font-size: 12.5px; background: #fff; }
+  .data-table td, .data-table th { padding: 6px 8px; text-align: center; }
+  @media (max-width: 680px) {
+    .source-legend { grid-template-columns: 1fr; }
+    .gauge { display: none; }
+  }
+
   footer {
     padding: 48px 24px 40px; text-align: center;
     font-family: var(--round); font-weight: 700; font-size: 14px; color: #fff; letter-spacing: .12em;
@@ -525,8 +578,43 @@
 <section id="why">
   <p class="cap en">Water</p>
   <h2>江別の水と千歳川</h2>
-  <p>行政の説明や北海道への質問の回答から、主な数字を図にしました。</p>
+  <p>江別の水道水はどこから来ていて、千歳川はいまどんな状態なのか。公開されているデータと、集いが自分たちで測ったデータを図にしました。</p>
   <div class="viz">
+
+    <figure class="viz-card wide">
+      <figcaption>江別の水道水は、どこから来ている？</figcaption>
+      <div class="source-bar" role="img" aria-label="江別の水道水の3分の1は上江別浄水場（千歳川・工場の下流で取水）、3分の2は石狩東部広域水道企業団からの受水">
+        <div class="src src-a" style="width:33.3%"><b class="en">1/3</b></div>
+        <div class="src src-b" style="width:66.7%"><b class="en">2/3</b></div>
+      </div>
+      <div class="source-legend">
+        <div><span class="sw sw-a"></span><b>上江別浄水場</b><br><small>千歳川から取水。<strong>工場より下流</strong>です。</small></div>
+        <div><span class="sw sw-b"></span><b>石狩東部広域水道企業団から受水</b><br><small>漁川・千歳川の、工場より上流で取水しています。</small></div>
+      </div>
+      <p class="viz-note">出典：江別市「えべつの水ガイド」（2026年4月版）、北海道からの回答（2025年12月）</p>
+    </figure>
+
+    <figure class="viz-card wide">
+      <figcaption>千歳川のいま ― 工場が動き出す前の記録<br><small class="cap-sub">PFOS＋PFOAの濃度（ng/L）。北海道と千歳市の調査、2024年9月〜2026年10月</small></figcaption>
+      <div class="chart-wrap">
+        <div class="chart" id="river-chart"></div>
+        <div class="gauge" aria-hidden="true">
+          <div class="gauge-bar"><div class="gauge-fill" style="height:6.2%"></div><span class="gauge-std">基準<br><b class="en">50</b></span><span class="gauge-max">最大<br><b class="en">3.1</b></span></div>
+          <small>基準との<br>くらべ</small>
+        </div>
+      </div>
+      <ul class="chart-legend" id="river-legend"></ul>
+      <div class="own-test">
+        <span class="own-mark" aria-hidden="true">◆</span>
+        <div><b>集いが自分たちで測った値</b>（2025年10月、農民連食品分析センターに依頼）<br>
+        千歳川の水 <b class="en">2.0</b>ng/L ／ 江別の水道水 <b class="en">0.4</b>ng/L</div>
+      </div>
+      <p class="viz-note">すべての地点・すべての回で、基準50ng/Lを大きく下回っています。工場の操業が始まった後にこの数値がどう動くかを、これからも見守ります。</p>
+      <details class="data-table">
+        <summary>数値の表を見る</summary>
+        <div class="table-wrap" id="river-table"></div>
+      </details>
+    </figure>
 
     <figure class="viz-card wide">
       <figcaption><span class="viz-big en">約30</span><span class="viz-unit">時間</span>　工場の排水が、江別の取水口に届くまで</figcaption>
@@ -545,23 +633,6 @@
     </figure>
 
     <figure class="viz-card">
-      <figcaption>1日に使う水の量（m³/日）</figcaption>
-      <div class="bars">
-        <div class="bar-row">
-          <span class="bar-label">工場の受水量</span>
-          <div class="bar-track"><div class="bar main" style="width:85.7%"></div><div class="bar ghost" style="width:14.3%"></div></div>
-          <span class="bar-val"><b>24,000</b><small>最大28,000</small></span>
-        </div>
-        <div class="bar-row">
-          <span class="bar-label">上江別浄水場の<br>最大取水量</span>
-          <div class="bar-track"><div class="bar city" style="width:82.1%"></div></div>
-          <span class="bar-val"><b>23,000</b></span>
-        </div>
-      </div>
-      <p class="viz-note">工場1つで、江別市の浄水場を上回る量の水を使います（工場の水は苫小牧の工業用水・安平川から）。</p>
-    </figure>
-
-    <figure class="viz-card">
       <figcaption>緊急貯留槽 <span class="viz-mid en">14,000</span><span class="viz-unit">m³</span></figcaption>
       <div class="tank">
         <div class="tank-box"><div class="tank-fill"><span>14,000m³<br>ためられる</span></div></div>
@@ -570,18 +641,18 @@
       <p class="viz-note">基準を満たさない排水は貯留槽にためて、下水へ流すのを止めます。足りなくなれば操業を停止するとされています。</p>
     </figure>
 
-    <figure class="viz-card wide">
-      <figcaption>PFOS・PFOAの濃度（合計、ng/L）</figcaption>
+    <figure class="viz-card">
+      <figcaption>近くの安平川では（PFOS＋PFOA、ng/L）</figcaption>
       <div class="scale">
         <div class="scale-track">
           <div class="scale-safe" style="width:50%"></div>
           <div class="scale-line" style="left:50%"><span>基準 <b>50</b></span></div>
-          <div class="scale-pt hi" style="left:95%"><span class="pt-label">安平川（源武橋）<br>2024年7月 <b>95</b></span></div>
+          <div class="scale-pt hi" style="left:95%"><span class="pt-label">源武橋<br>2024年7月 <b>95</b></span></div>
           <div class="scale-pt lo" style="left:2%"><span class="pt-label">同じ地点<br>2025年4月 <b>2.0</b></span></div>
         </div>
         <div class="scale-ticks"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
       </div>
-      <p class="viz-note">50ng/Lは水道の基準（2026年4月から水質基準）。工場の自社検査で排水がこれを超えたら、直ちに江別市へ連絡が入り、排水を止める体制とされています。安平川で基準を超えた原因は、まだ特定されていません。</p>
+      <p class="viz-note">工場が水を取る苫小牧の安平川では、2024年7月に基準を超える値が出ました。原因はまだ特定されていません。工場の排水がPFOS＋PFOAで50ng/Lを超えたら、直ちに江別市へ連絡が入り、排水を止める体制とされています。</p>
     </figure>
 
   </div>
@@ -943,6 +1014,63 @@
     b.textContent = open ? b.dataset.more : b.dataset.less;
     if (open) document.getElementById('qa').scrollIntoView({behavior: 'smooth'});
   }));
+  // 千歳川のPFOS+PFOA（北海道・千歳市の調査）
+  (function(){
+    const el = document.getElementById('river-chart'); if (!el) return;
+    const S = [
+      {name:'ゆめみ野（江別市）', color:'#2f9e7c', main:true, d:[['2024-09',1.3],['2025-07',1.3],['2025-11',2.9],['2026-02',1.1],['2026-06',1.6],['2026-08',1.5]]},
+      {name:'長都大橋（千歳市）', color:'#257de0', d:[['2024-12',.5],['2025-02',.4],['2025-04',1.3],['2025-06',2.4],['2025-08',.8],['2025-10',3.1],['2025-12',1.8],['2026-02',1.0],['2026-04',.5],['2026-06',1.1],['2026-08',1.3],['2026-10',1.3]]},
+      {name:'根志越橋（千歳市）', color:'#f47230', d:[['2024-09',.5],['2025-07',.7],['2025-11',1.3],['2026-02',.4],['2026-04',.5],['2026-06',.7],['2026-08',.5],['2026-10',.6]]},
+      {name:'日の出橋（千歳市）', color:'#6a4ce2', d:[['2026-04',.3],['2026-06',.3],['2026-08',.3],['2026-10',.3]]},
+    ];
+    const OWN = ['2025-10', 2.0];
+    const m = k => { const [y,mo] = k.split('-').map(Number); return (y-2024)*12 + mo - 9; }; // 2024-09 = 0
+    const draw = () => {
+    const W=Math.max(300, Math.round(el.clientWidth - 16)), H=W<500?220:260, L=30, R=14, T=14, B=30, X0=0, X1=25, YMAX=4;
+    const x = v => L + (v-X0)/(X1-X0)*(W-L-R), y = v => T + (1-v/YMAX)*(H-T-B);
+    const ns='http://www.w3.org/2000/svg';
+    let h = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="千歳川4地点のPFOS＋PFOA濃度の推移。すべて0.3〜3.1ng/Lで、基準50ng/Lを大きく下回る">`;
+    for (let v=0; v<=YMAX; v++) h += `<line class="grid" x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}"/><text class="axis-t" x="${L-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+    (W<500 ? [['2024-09','2024.9'],['2025-07','2025.7'],['2026-07','2026.7']] : [['2024-09','2024.9'],['2025-01','2025.1'],['2025-07','7月'],['2026-01','2026.1'],['2026-07','7月']]).forEach(([k,t]) => h += `<text class="axis-t" x="${x(m(k))}" y="${H-8}" text-anchor="middle">${t}</text>`);
+    const order = S.slice().reverse(); // 主役を最後に描いて前面へ
+    order.forEach(s => {
+      const pts = s.d.map(([k,v]) => [x(m(k)), y(v)]);
+      h += `<polyline class="line${s.main?' main':''}" stroke="${s.color}" points="${pts.map(p=>p.join(',')).join(' ')}"/>`;
+      pts.forEach(p => h += `<circle class="pt" cx="${p[0]}" cy="${p[1]}" r="${s.main?5:4}" fill="${s.color}"/>`);
+    });
+    // 集いの測定（ひし形）
+    const ox=x(m(OWN[0])), oy=y(OWN[1]);
+    h += `<path class="own" d="M${ox} ${oy-8} L${ox+8} ${oy} L${ox} ${oy+8} L${ox-8} ${oy} Z"/>`;
+    h += `<text class="end-label" x="${ox}" y="${oy+22}" text-anchor="middle">${W<500?'集い 2.0':'集いの測定 2.0'}</text>`;
+    // 最大値の注記
+    h += `<text class="end-label" x="${x(m('2025-10'))+12}" y="${y(3.1)+4}">3.1</text>`;
+    // ホバー用のヒット領域
+    const hits = [];
+    S.forEach(s => s.d.forEach(([k,v]) => hits.push({x:x(m(k)), y:y(v), t:`${s.name}<br>${k.replace('-','年')}月　<b>${v}</b> ng/L`})));
+    hits.push({x:ox, y:oy, t:'集いの測定（千歳川の水）<br>2025年10月　<b>2.0</b> ng/L'});
+    hits.forEach((p,i) => h += `<circle class="hit" data-i="${i}" cx="${p.x}" cy="${p.y}" r="12"/>`);
+    h += '</svg>';
+    el.innerHTML = h + '<div class="tip" role="status"></div>';
+    const tip = el.querySelector('.tip'), svg = el.querySelector('svg');
+    const show = e => {
+      const p = hits[e.target.dataset.i]; if (!p) return;
+      const r = svg.getBoundingClientRect(), sc = r.width / W;
+      tip.innerHTML = p.t; tip.style.left = (p.x*sc + 8) + 'px'; tip.style.top = (p.y*sc + 10) + 'px'; tip.classList.add('on');
+    };
+    svg.querySelectorAll('.hit').forEach(c => { c.addEventListener('mouseenter', show); c.addEventListener('click', show); c.addEventListener('mouseleave', () => tip.classList.remove('on')); });
+    };
+    draw();
+    let rw = el.clientWidth;
+    window.addEventListener('resize', () => { if (el.clientWidth !== rw) { rw = el.clientWidth; draw(); } });
+    // 凡例
+    document.getElementById('river-legend').innerHTML = S.map(s => `<li class="${s.main?'main':''}"><i style="background:${s.color}"></i>${s.name}</li>`).join('') + '<li>◆ 集いの測定</li>';
+    // 表
+    const months = [...new Set(S.flatMap(s => s.d.map(d => d[0])))].sort();
+    let t = '<table><thead><tr><th>年月</th>' + S.map(s => `<th>${s.name.replace('（',' <br>（')}</th>`).join('') + '</tr></thead><tbody>';
+    months.forEach(k => { t += `<tr><td>${k.replace('-','.')}</td>` + S.map(s => { const f = s.d.find(d => d[0]===k); return `<td>${f ? f[1] : '−'}</td>`; }).join('') + '</tr>'; });
+    t += '</tbody></table><p class="note">単位 ng/L。「−」はその月に調査なし。出典：北海道「千歳川におけるPFAS調査結果」（2026年10月分まで）</p>';
+    document.getElementById('river-table').innerHTML = t;
+  })();
 </script>
 </body>
 </html>
