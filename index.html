@@ -252,6 +252,12 @@
   .events-empty { display: none; text-align: center; color: var(--sub); }
   @media (max-width: 600px) { .event { flex-direction: column; gap: 12px; padding: 18px; } .event-date { flex: none; align-self: flex-start; display: flex; align-items: baseline; gap: 8px; padding: 6px 14px; } .event-date .md { font-size: 20px; margin: 0; } }
 
+
+  /* Q&A もっと見る */
+  .qa-round { margin-top: 40px; }
+  .more-btn { border: 0; cursor: pointer; font-size: 15px; margin-top: 18px; }
+  #qa .note { margin-top: 12px; }
+
   footer {
     padding: 48px 24px 40px; text-align: center;
     font-family: var(--round); font-weight: 700; font-size: 14px; color: #fff; letter-spacing: .12em;
@@ -453,7 +459,7 @@
 <section id="qa">
   <p class="cap en">Q &amp; A</p>
   <h2>北海道への質問と回答</h2>
-  <p>2025年3月27日の質問回答会での、北海道からの回答の一部です（集いによる聞き取りのまとめ）。全文は資料の「質疑応答まとめ1〜3」をご覧ください。</p>
+  <p>集いはこれまで3回、北海道に質問し、回答を受け取ってきました。主なものを載せています。</p>
 
   <details>
     <summary>規制されているPFAS（PFOA・PFOS・PFHxS）は使わないのか？</summary>
@@ -483,6 +489,174 @@
     <summary>江別市民への直接の説明は実現するのか？</summary>
     <div>道からは「どのような要望が、江別市民のどれくらいの人からあるのか教えてほしい」との回答だった。</div>
   </details>
+
+  <div class="qa-more" id="qa-more" hidden>
+    <h3 class="qa-round"><span class="num">1</span>第1回 質問回答会（2025年3月27日）のつづき</h3>
+    <details>
+      <summary>安平川でPFASが目標値を超えて検出された原因は？</summary>
+      <div>2024年7月、安平川でPFOAが暫定目標値（50ng/L）を超える59ng/Lで検出された。8地点で検査し、事業所や不法投棄も調べたが、原因はまだ特定されていない。2025年1月には2〜3ng/Lまで下がっている。調査は続ける。</div>
+    </details>
+    <details>
+      <summary>安平川の水に含まれるPFASと、工場で使うPFASは混ざらないのか？</summary>
+      <div>半導体企業によると、安平川の水は製造ラインとは合流しない。純水をつくる過程で、安平川の水に含まれるPFASなどは取り除かれる。</div>
+    </details>
+    <details>
+      <summary>緊急貯留槽（14,000m³・約半日分）が足りなくなったら？</summary>
+      <div>工場排水がPFOS・PFOA合計50ng/Lを超えた場合に貯留槽を使い、排水を止める。容量が足りない場合は操業を停止する。</div>
+    </details>
+    <details>
+      <summary>「他の安全な水源への切り替え」とは具体的に何か？</summary>
+      <div>水の再利用などで対応するとのことで、具体的な水源については言及がなかった。</div>
+    </details>
+    <details>
+      <summary>千歳川から農業用水を取っているのはどこ？対策は？</summary>
+      <div>江別市・千歳市・恵庭市・北広島市・長沼町・南幌町の4市2町。千歳川のモニタリングを続け、農家にていねいに情報を提供する。</div>
+    </details>
+    <details>
+      <summary>工場の受水量（24,000m³/日）は上江別浄水場の取水量より多いが、問題ないのか？</summary>
+      <div>もともと北海道企業局が許可している水量の範囲内で許可した。半導体企業は水の再生率を段階的に引き上げていくと考えている。</div>
+    </details>
+    <details>
+      <summary>受水と排水の費用は誰にいくら払うのか？</summary>
+      <div>受水は北海道企業局に1m³あたり20円、排水は千歳市水道局に1m³あたり103円を支払う。</div>
+    </details>
+    <details>
+      <summary>排水設備の予算や維持管理費は？</summary>
+      <div>経営に関する情報なので開示できない。</div>
+    </details>
+    <details>
+      <summary>千歳市の下水道の立入検査は、事前に知らせるのか？</summary>
+      <div>千歳市は定期的に、事前通知なしで立入検査を行っている。市内の全企業が対象。</div>
+    </details>
+    <details>
+      <summary>工場で使う産業用ガスは有害ではないのか？</summary>
+      <div>アルゴンガス・炭酸ガスは悪影響がないためそのまま放出される。単体では毒性はない。</div>
+    </details>
+    <details>
+      <summary>そもそも人に危険なものは使用禁止にすべきでは？</summary>
+      <div>PFOA・PFOS・PFHxSの3種は規制がある。それ以外のPFASは国が検討している段階で、国の対応を注視する。</div>
+    </details>
+    <details>
+      <summary>江別市民への影響を考えて誘致したのか？</summary>
+      <div>道としてモニタリングを丁寧に行う。誘致の時点では計画が明らかでない部分もあったが、建設・資材調達・雇用など幅広い効果を考えて誘致した。</div>
+    </details>
+    <details>
+      <summary>工場排水について、道民に広く知らせるつもりは？</summary>
+      <div>モニタリング調査を続け、住民向けセミナーなどで丁寧に情報を発信する。</div>
+    </details>
+    <details>
+      <summary>道は半導体企業に補助金を出しているのか？</summary>
+      <div>道は補助金を出していない。今後の予定も現時点では把握していない。</div>
+    </details>
+    <h3 class="qa-round"><span class="num">2</span>第2回 文書での回答（2025年6月3日）</h3>
+    <details>
+      <summary>工場で使うPFASの種類を公開するよう、道は求めないのか？（熊本のTSMCは公表している）</summary>
+      <div>現像液や有機溶剤の成分は材料メーカーの機密情報で、半導体企業も詳細を知らないと聞いているため、開示は難しい。規制対象外のPFASは公定分析法がなく国の方針も決まっていないので、今は調査する考えはない。</div>
+    </details>
+    <details>
+      <summary>「最新鋭の機械で処理する」とは、何が優れているのか？</summary>
+      <div>活性炭の機能を維持する新技術を導入すると聞いている。</div>
+    </details>
+    <details>
+      <summary>回収した廃液や使用済み活性炭はどう処理するのか？</summary>
+      <div>廃液は道内の産廃業者が高温で焼却する。使用済み活性炭の焼却ができる許可業者は道内に22社ある。環境省の技術的留意事項（2022年9月）を踏まえ、適切に処理するよう指導する。</div>
+    </details>
+    <details>
+      <summary>安平川のPFASの原因はわかったのか？</summary>
+      <div>上流から下流まで調べ、聞き取りや不法投棄の調査もしたが、原因の特定には至っていない。源武橋のPFOS・PFOA合計は、95ng/L（2024年7月）→4.3→2.3→2.0ng/L（2025年4月）と下がっている。</div>
+    </details>
+    <details>
+      <summary>農業関係者との情報交換では、どんな意見が出たのか？</summary>
+      <div>千歳川でのPFASの検出状況などについて質問はあったが、意見はなかった。</div>
+    </details>
+    <details>
+      <summary>熊本県のように、操業前と操業後のデータを比べるのか？</summary>
+      <div>2024年9月に操業前の千歳川のPFAS調査を行った。試験操業中や量産開始後も調査し、結果を公表する。</div>
+    </details>
+    <details>
+      <summary>住民が望めば、説明のためのセミナーを開くのか？</summary>
+      <div>千歳川の調査結果は道のホームページや、全道で開く道民向けセミナーで知らせる。個別の要望に応じた開催は考えていない。</div>
+    </details>
+    <details>
+      <summary>半導体企業から直接、住民に説明してほしい</summary>
+      <div>住民の不安をなくすには事業者による情報発信も大切なので、積極的な情報発信を働きかける。</div>
+    </details>
+    <details>
+      <summary>説明がわかりにくかったので、質問には文書で答えてほしい</summary>
+      <div>質問には文書で回答する。</div>
+    </details>
+    <h3 class="qa-round"><span class="num">3</span>第3回 文書での回答（2025年12月23日）</h3>
+    <details>
+      <summary>工場で使うPFASの種類と製造元を明らかにしてほしい</summary>
+      <div>技術流出のおそれがあるため、半導体企業は現像液などの製造メーカーを明らかにしておらず、メーカーも成分を公表していない。</div>
+    </details>
+    <details>
+      <summary>「全量回収」を、道はどう点検するのか？</summary>
+      <div>専用配管で全量回収するとしているので、道として点検する考えはない。</div>
+    </details>
+    <details>
+      <summary>熊本県が測っているPFASを、なぜ道は測れないのか？</summary>
+      <div>PFOS・PFOA・PFHxS以外は国が公定分析法を示しておらず、方針も決まっていないため、今は調査しない。国には知見の集積や評価指標の検討を要望している。</div>
+    </details>
+    <details>
+      <summary>熊本県のモニタリング結果を取り寄せて、道民に知らせてほしい</summary>
+      <div>熊本県は、使用が明らかになっている項目以外の結果を非開示にしているため、道が入手して公表するのは難しい。</div>
+    </details>
+    <details>
+      <summary>焼却する業者はどこか。大気汚染や燃えかすの処理は？</summary>
+      <div>業者は排出する企業が自らの責任で選ぶ。焼却施設は一般に高度な排ガス処理設備を持っている。燃えかすは最終処分場に埋め立てられることが多く、道は立入検査で基準の遵守を確認している。</div>
+    </details>
+    <details>
+      <summary>安平川のその後の数値は？</summary>
+      <div>2025年7月と10月に源武橋の上流で検査し、いずれも指針値を超えていないことを確認した。</div>
+    </details>
+    <details>
+      <summary>除去率95%ではなく、100%にできないのか？</summary>
+      <div>国内トップクラスの除去性能を持つ施設と聞いている。工場排水のPFOS・PFOA合計が水道水の暫定目標値を超えないよう処理するとしている。</div>
+    </details>
+    <details>
+      <summary>なぜ安平川のPFASと工場で使うPFASが混ざらないのか、くわしく知りたい</summary>
+      <div>安平川のPFASは純水をつくる工程で分離され、活性炭処理をしてから下水道へ流される。一方、規制対象外のPFASを含む可能性のある薬品は専用配管で全量回収されるため、この排水とは合流しない。</div>
+    </details>
+    <details>
+      <summary>アメリカの4ng/Lのような、道独自の厳しい基準をつくらないのか？</summary>
+      <div>基準は国（環境省）が科学的知見をもとに定めるもの。道は国の動向を注視し、速やかな基準の検討などを国に要望していく。</div>
+    </details>
+    <details>
+      <summary>水道水が暫定目標値を超えたら、どの水源に切り替えるのか？</summary>
+      <div>浄水処理の強化のほか、ほかの河川や地下水への切り替え、受水量を増やすといった事例がある。超えた場合は、飲用以外に使うよう住民に知らせ、再検査を行う。</div>
+    </details>
+    <details>
+      <summary>江別で千歳川から農業用水を取っている地区は？</summary>
+      <div>新えべつ土地改良区と北海土地改良区が取水している。農地での詳しい利用状況は把握していない。</div>
+    </details>
+    <details>
+      <summary>工場の受水で、安平川の水量はどうなるのか？</summary>
+      <div>安平川の平均流量は約60万m³/日で、最大受水量はその約4%。企業局がすでに許可を受けている範囲内なので、影響はないと考えている。</div>
+    </details>
+    <details>
+      <summary>安平川から水を受けている企業はほかにあるのか？</summary>
+      <div>苫小牧地区工業用水道（第二施設）から受水している事業者は、半導体企業を除いて24社（2025年10月1日現在）。</div>
+    </details>
+    <details>
+      <summary>クローズドシステムにすると、費用はどれくらいかかるのか？</summary>
+      <div>必要な経費は把握していない。どの設備を導入するかは企業が判断する。</div>
+    </details>
+    <details>
+      <summary>千歳川から水道水を取っている自治体は？</summary>
+      <div>上流域は石狩東部広域水道企業団（江別市・千歳市・恵庭市・北広島市・由仁町・長幌上水道企業団に給水）。下流域は江別市と長幌上水道企業団（長沼町・南幌町に給水）。</div>
+    </details>
+    <details>
+      <summary>江別の水道水で高い数値が出たら、住民の検査や費用はどうなるのか？</summary>
+      <div>暫定目標値を超えた水を飲んでも直ちに健康被害につながるものではないと国は示している。超えた場合は関係機関が原因を究明し、水道事業者や原因者などが必要な対応を検討する。</div>
+    </details>
+    <details>
+      <summary>道民向けセミナーは開いたのか？誰でも参加できるのか？</summary>
+      <div>2025年度は江別（12月22日）を含む各地で開催。誰でも参加できる。</div>
+    </details>
+  </div>
+  <p class="center"><button type="button" class="btn more-btn" aria-expanded="false" aria-controls="qa-more" data-more="もっと見る（あと40問）" data-less="閉じる">もっと見る（あと40問）</button></p>
+  <p class="note">※ 回答は、集いがまとめた記録と北海道からの文書回答を、わかりやすく要約したものです。正確な内容は資料の「質疑応答まとめ1〜3」をご覧ください。</p>
 </section>
 
 <section id="docs">
@@ -567,6 +741,14 @@
     if (end < today) ev.classList.add('past'); else shown++;
   });
   if (!shown) document.querySelector('.events-empty').style.display = 'block';
+  document.querySelectorAll('.more-btn').forEach(b => b.addEventListener('click', () => {
+    const box = document.getElementById(b.getAttribute('aria-controls'));
+    const open = b.getAttribute('aria-expanded') === 'true';
+    box.hidden = open;
+    b.setAttribute('aria-expanded', String(!open));
+    b.textContent = open ? b.dataset.more : b.dataset.less;
+    if (open) document.getElementById('qa').scrollIntoView({behavior: 'smooth'});
+  }));
 </script>
 </body>
 </html>
