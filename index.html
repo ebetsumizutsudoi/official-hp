@@ -259,38 +259,59 @@
   #qa .note { margin-top: 12px; }
 
 
-  /* 活動の図 */
-  .acts { list-style: none; padding: 0; margin: 32px 0 8px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  /* 活動の図（循環） */
+  .acts-wrap { position: relative; max-width: 620px; margin: 36px auto 8px; }
+  .acts {
+    list-style: none; padding: 0; margin: 0;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+    grid-template-areas: "a b" "d c";
+  }
   .act {
     position: relative; margin: 0; background: var(--mint); border-radius: 26px;
-    padding: 30px 16px 22px; text-align: center; display: flex; flex-direction: column; align-items: center;
+    padding: 30px 18px 24px; text-align: center; display: flex; flex-direction: column; align-items: center;
   }
-  .act + .act::before {
-    content: ""; position: absolute; left: -22px; top: 50%; transform: translateY(-50%);
-    border: 9px solid transparent; border-left: 12px solid var(--green);
+  .act:nth-child(1) { grid-area: a; }
+  .act:nth-child(2) { grid-area: b; }
+  .act:nth-child(3) { grid-area: c; }
+  .act:nth-child(4) { grid-area: d; }
+  /* カードの間の矢印（時計回り） */
+  .act::after {
+    content: ""; position: absolute; width: 0; height: 0; border: 11px solid transparent;
   }
+  .act:nth-child(1)::after { right: -44px; top: 50%; transform: translateY(-50%); border-left: 15px solid var(--green); border-right: 0; }
+  .act:nth-child(2)::after { bottom: -44px; left: 50%; transform: translateX(-50%); border-top: 15px solid var(--green); border-bottom: 0; }
+  .act:nth-child(3)::after { left: -44px; top: 50%; transform: translateY(-50%); border-right: 15px solid var(--green); border-left: 0; }
+  .act:nth-child(4)::after { top: -44px; left: 50%; transform: translateX(-50%); border-bottom: 15px solid var(--green); border-top: 0; }
   .act-no {
-    position: absolute; top: -16px; left: 50%; transform: translateX(-50%);
-    width: 34px; height: 34px; border-radius: 50%; background: var(--green); color: #fff;
-    font-size: 18px; line-height: 34px;
+    position: absolute; top: 14px; left: 16px;
+    width: 32px; height: 32px; border-radius: 50%; background: var(--green); color: #fff;
+    font-size: 17px; line-height: 32px;
   }
   .act-icon svg { width: 56px; height: 56px; display: block; }
   .act-verb { font-family: var(--round); font-weight: 900; font-size: 22px; letter-spacing: .12em; margin: 10px 0 6px; color: var(--green-dk); }
   .act-text { font-size: 14px; line-height: 1.75; }
-  .acts-loop { text-align: center; margin: 22px 0 0; }
-  .acts-loop span {
-    display: inline-block; font-size: 14px; color: var(--sub);
-    border: 2px dashed var(--line); border-radius: 20px; padding: 8px 22px;
+  /* 中央のハブ */
+  .acts-hub {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 112px; height: 112px; border-radius: 50%; background: #fff; z-index: 2; box-shadow: 0 0 0 6px #fff;
+    display: flex; align-items: center; justify-content: center; pointer-events: none;
   }
-  .acts-loop span::before { content: "↻ "; color: var(--green); font-weight: 700; }
-  @media (max-width: 760px) {
-    .acts { grid-template-columns: 1fr 1fr; gap: 26px 18px; }
-    .act + .act::before { display: none; }
-  }
-  @media (max-width: 420px) {
-    .act { padding: 26px 10px 18px; }
-    .act-verb { font-size: 19px; }
-    .act-text { font-size: 13px; }
+  .acts-hub svg { position: absolute; inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); animation: spin 14s linear infinite; }
+  .acts-hub span { font-family: var(--round); font-weight: 900; font-size: 15px; color: var(--green-dk); letter-spacing: .1em; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .acts-hub svg { animation: none; } }
+  .acts-loop { text-align: center; margin: 26px 0 0; font-size: 14px; color: var(--sub); }
+  @media (max-width: 520px) {
+    .acts { gap: 48px; }
+    .act { padding: 30px 8px 16px; }
+    .act-no { top: 10px; left: 10px; width: 26px; height: 26px; font-size: 14px; line-height: 26px; }
+    .act-icon svg { width: 44px; height: 44px; }
+    .act-verb { font-size: 18px; letter-spacing: .06em; }
+    .act-text { font-size: 12.5px; }
+    .act:nth-child(1)::after { right: -35px; } .act:nth-child(2)::after { bottom: -35px; }
+    .act:nth-child(3)::after { left: -35px; } .act:nth-child(4)::after { top: -35px; }
+    .acts-hub { width: 80px; height: 80px; }
+    .acts-hub span { font-size: 13px; }
   }
 
   footer {
@@ -395,6 +416,14 @@
   <h2>私たちについて</h2>
   <p>千歳市に建設が進む次世代半導体工場の排水は、千歳市の下水処理場を経て千歳川へ放流される計画です。江別市は、その千歳川の下流で生活用水を取水しています。</p>
   <p>半導体企業の進出に伴って千歳川流域の開発が進むことで、水環境への影響は、江別の暮らしに最も大きく表れると予想されます。「えべつの水を考える集い」は、江別市と周辺地域に暮らす市民が集まり、2024年から次のような活動を続けています。</p>
+  <div class="acts-wrap">
+  <div class="acts-hub" aria-hidden="true">
+    <svg viewBox="0 0 100 100"><defs><marker id="ah" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#4fc5a1"/></marker></defs>
+      <path d="M50 8 A42 42 0 0 1 92 50" fill="none" stroke="#4fc5a1" stroke-width="5" stroke-linecap="round" marker-end="url(#ah)"/>
+      <path d="M50 92 A42 42 0 0 1 8 50" fill="none" stroke="#4fc5a1" stroke-width="5" stroke-linecap="round" marker-end="url(#ah)"/>
+    </svg>
+    <span>めぐる</span>
+  </div>
   <ol class="acts">
     <li class="act">
       <span class="act-no en">1</span>
@@ -421,7 +450,8 @@
       <span class="act-text">市民どうしで話し合う場をつくる</span>
     </li>
   </ol>
-  <p class="acts-loop"><span>話し合いから生まれた疑問を、また学び、たずねる。そのくり返しです。</span></p>
+  </div>
+  <p class="acts-loop">話し合いから生まれた疑問を、また学び、たずねる。そのくり返しです。</p>
 </section>
 
 <section id="why">
