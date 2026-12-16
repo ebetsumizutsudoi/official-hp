@@ -258,6 +258,41 @@
   .more-btn { border: 0; cursor: pointer; font-size: 15px; margin-top: 18px; }
   #qa .note { margin-top: 12px; }
 
+
+  /* 活動の図 */
+  .acts { list-style: none; padding: 0; margin: 32px 0 8px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .act {
+    position: relative; margin: 0; background: var(--mint); border-radius: 26px;
+    padding: 30px 16px 22px; text-align: center; display: flex; flex-direction: column; align-items: center;
+  }
+  .act + .act::before {
+    content: ""; position: absolute; left: -22px; top: 50%; transform: translateY(-50%);
+    border: 9px solid transparent; border-left: 12px solid var(--green);
+  }
+  .act-no {
+    position: absolute; top: -16px; left: 50%; transform: translateX(-50%);
+    width: 34px; height: 34px; border-radius: 50%; background: var(--green); color: #fff;
+    font-size: 18px; line-height: 34px;
+  }
+  .act-icon svg { width: 56px; height: 56px; display: block; }
+  .act-verb { font-family: var(--round); font-weight: 900; font-size: 22px; letter-spacing: .12em; margin: 10px 0 6px; color: var(--green-dk); }
+  .act-text { font-size: 14px; line-height: 1.75; }
+  .acts-loop { text-align: center; margin: 22px 0 0; }
+  .acts-loop span {
+    display: inline-block; font-size: 14px; color: var(--sub);
+    border: 2px dashed var(--line); border-radius: 20px; padding: 8px 22px;
+  }
+  .acts-loop span::before { content: "↻ "; color: var(--green); font-weight: 700; }
+  @media (max-width: 760px) {
+    .acts { grid-template-columns: 1fr 1fr; gap: 26px 18px; }
+    .act + .act::before { display: none; }
+  }
+  @media (max-width: 420px) {
+    .act { padding: 26px 10px 18px; }
+    .act-verb { font-size: 19px; }
+    .act-text { font-size: 13px; }
+  }
+
   footer {
     padding: 48px 24px 40px; text-align: center;
     font-family: var(--round); font-weight: 700; font-size: 14px; color: #fff; letter-spacing: .12em;
@@ -359,14 +394,34 @@
   <p class="cap en">About</p>
   <h2>私たちについて</h2>
   <p>千歳市に建設が進む次世代半導体工場の排水は、千歳市の下水処理場を経て千歳川へ放流される計画です。江別市は、その千歳川の下流で生活用水を取水しています。</p>
-  <p>半導体企業の進出に伴って千歳川流域の開発が進むことで、水環境への影響は、江別の暮らしに最も大きく表れると予想されます。「えべつの水を考える集い」は、江別市と周辺地域に暮らす市民が集まり、</p>
-  <ul>
-    <li>水道局の出前講座や勉強会で学ぶ</li>
-    <li>北海道・江別市に質問し、回答を記録して公開する</li>
-    <li>行政・議会の動きを追い、まとめて共有する</li>
-    <li>市民どうしで話し合う場をつくる</li>
-  </ul>
-  <p style="margin-top:1em">といった活動を2024年から続けています。</p>
+  <p>半導体企業の進出に伴って千歳川流域の開発が進むことで、水環境への影響は、江別の暮らしに最も大きく表れると予想されます。「えべつの水を考える集い」は、江別市と周辺地域に暮らす市民が集まり、2024年から次のような活動を続けています。</p>
+  <ol class="acts">
+    <li class="act">
+      <span class="act-no en">1</span>
+      <span class="act-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 12c6-2 12-2 18 2v24c-6-4-12-4-18-2z" fill="#4fc5a1"/><path d="M42 12c-6-2-12-2-18 2v24c6-4 12-4 18-2z" fill="#8fdcc3"/></svg></span>
+      <span class="act-verb">学ぶ</span>
+      <span class="act-text">水道局の出前講座や勉強会で学ぶ</span>
+    </li>
+    <li class="act">
+      <span class="act-no en">2</span>
+      <span class="act-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 10h32a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H22l-9 7v-7H8a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z" fill="#4fc5a1"/><text x="24" y="29" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="18" fill="#fff">?</text></svg></span>
+      <span class="act-verb">たずねる</span>
+      <span class="act-text">北海道・江別市に質問し、回答を記録して公開する</span>
+    </li>
+    <li class="act">
+      <span class="act-no en">3</span>
+      <span class="act-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="6" width="28" height="36" rx="4" fill="#4fc5a1"/><rect x="16" y="14" width="16" height="3" rx="1.5" fill="#fff"/><rect x="16" y="21" width="16" height="3" rx="1.5" fill="#fff"/><rect x="16" y="28" width="10" height="3" rx="1.5" fill="#fff"/></svg></span>
+      <span class="act-verb">まとめる</span>
+      <span class="act-text">行政・議会の動きを追い、まとめて共有する</span>
+    </li>
+    <li class="act">
+      <span class="act-no en">4</span>
+      <span class="act-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="15" cy="16" r="6" fill="#4fc5a1"/><circle cx="33" cy="16" r="6" fill="#8fdcc3"/><path d="M4 38c0-7 5-12 11-12s11 5 11 12z" fill="#4fc5a1"/><path d="M22 38c0-7 5-12 11-12s11 5 11 12z" fill="#8fdcc3"/></svg></span>
+      <span class="act-verb">話し合う</span>
+      <span class="act-text">市民どうしで話し合う場をつくる</span>
+    </li>
+  </ol>
+  <p class="acts-loop"><span>話し合いから生まれた疑問を、また学び、たずねる。そのくり返しです。</span></p>
 </section>
 
 <section id="why">
