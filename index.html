@@ -449,7 +449,6 @@
       <li><a href="#questions">私たちの問い</a></li>
       <li><a href="#events">イベント</a></li>
       <li><a href="#about">私たちについて</a></li>
-      <li><a href="#why">江別の水と千歳川</a></li>
       <li><a href="#history">これまでの動き</a></li>
       <li><a href="#qa">質問と回答</a></li>
       <li><a href="#docs">資料</a></li>
@@ -575,91 +574,6 @@
   <p class="acts-loop">話し合いから生まれた疑問を、また学び、たずねる。そのくり返しです。</p>
 </section>
 
-<section id="why">
-  <p class="cap en">Water</p>
-  <h2>江別の水と千歳川</h2>
-  <p>江別の水道水はどこから来ていて、千歳川はいまどんな状態なのか。公開されているデータと、集いが自分たちで測ったデータを図にしました。</p>
-  <div class="viz">
-
-    <figure class="viz-card wide">
-      <figcaption>江別の水道水は、どこから来ている？</figcaption>
-      <div class="source-bar" role="img" aria-label="江別の水道水の3分の1は上江別浄水場（千歳川・工場の下流で取水）、3分の2は石狩東部広域水道企業団からの受水">
-        <div class="src src-a" style="width:33.3%"><b class="en">1/3</b></div>
-        <div class="src src-b" style="width:66.7%"><b class="en">2/3</b></div>
-      </div>
-      <div class="source-legend">
-        <div><span class="sw sw-a"></span><b>上江別浄水場</b><br><small>千歳川から取水。<strong>工場より下流</strong>です。</small></div>
-        <div><span class="sw sw-b"></span><b>石狩東部広域水道企業団から受水</b><br><small>漁川・千歳川の、工場より上流で取水しています。</small></div>
-      </div>
-      <p class="viz-note">出典：江別市「えべつの水ガイド」（2026年4月版）、北海道からの回答（2025年12月）</p>
-    </figure>
-
-    <figure class="viz-card wide">
-      <figcaption>千歳川のいま ― 工場が動き出す前の記録<br><small class="cap-sub">PFOS＋PFOAの濃度（ng/L）。北海道と千歳市の調査、2024年9月〜2026年10月</small></figcaption>
-      <div class="chart-wrap">
-        <div class="chart" id="river-chart"></div>
-        <div class="gauge" aria-hidden="true">
-          <div class="gauge-bar"><div class="gauge-fill" style="height:6.2%"></div><span class="gauge-std">基準<br><b class="en">50</b></span><span class="gauge-max">最大<br><b class="en">3.1</b></span></div>
-          <small>基準との<br>くらべ</small>
-        </div>
-      </div>
-      <ul class="chart-legend" id="river-legend"></ul>
-      <div class="own-test">
-        <span class="own-mark" aria-hidden="true">◆</span>
-        <div><b>集いが自分たちで測った値</b>（2025年10月、農民連食品分析センターに依頼）<br>
-        千歳川の水 <b class="en">2.0</b>ng/L ／ 江別の水道水 <b class="en">0.4</b>ng/L</div>
-      </div>
-      <p class="viz-note">すべての地点・すべての回で、基準50ng/Lを大きく下回っています。工場の操業が始まった後にこの数値がどう動くかを、これからも見守ります。</p>
-      <details class="data-table">
-        <summary>数値の表を見る</summary>
-        <div class="table-wrap" id="river-table"></div>
-      </details>
-    </figure>
-
-    <figure class="viz-card wide">
-      <figcaption><span class="viz-big en">約30</span><span class="viz-unit">時間</span>　工場の排水が、江別の取水口に届くまで</figcaption>
-      <div class="route">
-        <div class="route-nodes">
-          <div class="node"><span class="dot"></span><b>工場</b><small>千歳市</small></div>
-          <div class="node mid"><span class="dot"></span><b>下水処理場</b><small>千歳市</small></div>
-          <div class="node end"><span class="dot big"></span><b>江別市の取水口</b><small>上江別浄水場</small></div>
-        </div>
-        <div class="route-bar">
-          <div class="seg seg1"><span>約半日</span></div>
-          <div class="seg seg2"><svg class="wave" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q7.5 0 15 6 T30 6 T45 6 T60 6 T75 6 T90 6 T105 6 T120 6" fill="none" stroke="#fff" stroke-width="1.5" opacity=".25"/></svg><span>千歳川を流れて 19時間</span></div>
-        </div>
-      </div>
-      <p class="viz-note">異常があったときに対応する時間の余裕として、江別市議会で市が説明した数字です。</p>
-    </figure>
-
-    <figure class="viz-card">
-      <figcaption>緊急貯留槽 <span class="viz-mid en">14,000</span><span class="viz-unit">m³</span></figcaption>
-      <div class="tank">
-        <div class="tank-box"><div class="tank-fill"><span>14,000m³<br>ためられる</span></div></div>
-        <div class="tank-scale"><span>排水 1日分</span><span>約半日分</span><span>0</span></div>
-      </div>
-      <p class="viz-note">基準を満たさない排水は貯留槽にためて、下水へ流すのを止めます。足りなくなれば操業を停止するとされています。</p>
-    </figure>
-
-    <figure class="viz-card">
-      <figcaption>近くの安平川では（PFOS＋PFOA、ng/L）</figcaption>
-      <div class="scale">
-        <div class="scale-track">
-          <div class="scale-safe" style="width:50%"></div>
-          <div class="scale-line" style="left:50%"><span>基準 <b>50</b></span></div>
-          <div class="scale-pt hi" style="left:95%"><span class="pt-label">源武橋<br>2024年7月 <b>95</b></span></div>
-          <div class="scale-pt lo" style="left:2%"><span class="pt-label">同じ地点<br>2025年4月 <b>2.0</b></span></div>
-        </div>
-        <div class="scale-ticks"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
-      </div>
-      <p class="viz-note">工場が水を取る苫小牧の安平川では、2024年7月に基準を超える値が出ました。原因はまだ特定されていません。工場の排水がPFOS＋PFOAで50ng/Lを超えたら、直ちに江別市へ連絡が入り、排水を止める体制とされています。</p>
-    </figure>
-
-  </div>
-  <h3>PFAS（有機フッ素化合物）とは</h3>
-  <p>PFASは分解されにくく「永遠の化学物質」とも呼ばれる物質群です。そのうちPFOS・PFOAについては、2026年4月から水道の水質基準項目に格上げされ、江別市でも市内6か所の蛇口で年4回の検査が始まりました。工場ではPFOA・PFOS・PFHxS以外のPFASを含む薬剤を使う可能性があり、その種類はメーカーの機密として明らかにされていません。</p>
-  <p class="note">※ 数字・内容は、江別市議会での説明、および北海道への質問に対する回答（2025年）にもとづきます。最新の情報は各行政機関の発表をご確認ください。</p>
-</section>
 
 <section id="history">
   <p class="cap en">Timeline</p>
