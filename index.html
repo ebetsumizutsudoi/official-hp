@@ -443,6 +443,34 @@
   }
   .fold-btn { border: 0; cursor: pointer; font-size: 15px; margin-top: 8px; }
 
+
+  /* 資料バナー */
+  details.doc-banner { background: #fff; border: 2px solid var(--green); border-radius: 22px; margin: 0 0 14px; overflow: hidden; }
+  details.doc-banner:first-of-type { border-top: 2px solid var(--green); }
+  .doc-banner > summary {
+    display: flex; align-items: center; gap: 16px; padding: 18px 22px; background: var(--mint);
+    font-weight: 400; cursor: pointer;
+  }
+  details.doc-banner > summary::before, details.doc-banner > summary::after, details.doc-banner[open] > summary::after { content: none; display: none; }
+  .doc-banner > summary:hover { background: #e0f4ec; }
+  .db-no { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--green); color: #fff; font-size: 22px; display: flex; align-items: center; justify-content: center; }
+  .db-text { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.5; }
+  .db-text b { font-family: var(--round); font-weight: 900; font-size: 19px; letter-spacing: .1em; }
+  .db-text small { font-size: 12.5px; color: var(--sub); }
+  .db-count { flex: none; font-family: var(--round); font-weight: 700; font-size: 13px; color: var(--green-dk); background: #fff; border-radius: 999px; padding: 2px 12px; }
+  .db-arrow { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--green); position: relative; transition: transform .2s; }
+  .db-arrow::before { content: ""; position: absolute; left: 10px; top: 8px; width: 8px; height: 8px; border-right: 2.5px solid #fff; border-bottom: 2.5px solid #fff; transform: rotate(45deg); }
+  details.doc-banner[open] .db-arrow { transform: rotate(180deg); }
+  .doc-banner .docs { padding: 6px 22px 12px; margin: 0; }
+  .doc-banner .docs li:last-child { border-bottom: 0; }
+  @media (max-width: 600px) {
+    .doc-banner > summary { gap: 12px; padding: 14px 16px; }
+    .db-no { width: 36px; height: 36px; font-size: 18px; }
+    .db-text b { font-size: 17px; }
+    .db-count { display: none; }
+    .doc-banner .docs { padding: 4px 16px 10px; }
+  }
+
   footer {
     padding: 48px 24px 40px; text-align: center;
     font-family: var(--round); font-weight: 700; font-size: 14px; color: #fff; letter-spacing: .12em;
@@ -853,10 +881,15 @@
 <section id="docs">
   <p class="cap en">Archive</p>
   <h2>資料</h2>
-  <p>これまでに集めた資料・記録は、Google ドライブで公開しています。</p>
-  <p class="center"><a class="btn" href="https://drive.google.com/drive/folders/1_0cF5ttwsxQL0vMqanwPZEjmlTF1KWG9?usp=sharing" target="_blank" rel="noopener">共有資料フォルダを開く</a></p>
+  <p>これまでに集めた資料・記録です。見たい分類をクリックすると一覧が開きます。すべての資料は Google ドライブでも公開しています。</p>
 
-  <h3><span class="num">1</span>集いの記録</h3>
+  <details class="doc-banner">
+    <summary>
+      <span class="db-no en">1</span>
+      <span class="db-text"><b>集いの記録</b><small>質疑応答のまとめ、要望書、議会の記録など</small></span>
+      <span class="db-count">10件</span>
+      <span class="db-arrow" aria-hidden="true"></span>
+    </summary>
   <ul class="docs">
     <li><time>2026.04.25</time><a href="https://drive.google.com/file/d/1vGWufeJqbJ2-aFWkDdaZaMhlE-bw-U0U/view" target="_blank" rel="noopener">時系列 2022–2026</a></li>
     <li><time>2026.04.25</time><a href="https://drive.google.com/file/d/1O5cpdXkOaK2_pbOoDDTxrQR7Emiamko9/view" target="_blank" rel="noopener">まとめのまとめ：江別市議会での議論</a></li>
@@ -869,8 +902,15 @@
     <li><time>2025.05.09</time><a href="https://drive.google.com/file/d/1mYE_SYCtJgQCvfFw9TkSF1icJxr6tLRp/view" target="_blank" rel="noopener">江別市長とのタウンミーティング</a></li>
     <li><time>2025.03.27</time><a href="https://drive.google.com/file/d/16WtbmXVFnf5k_CAzgp4ffXToItPnSmM6/view" target="_blank" rel="noopener">北海道に対する質疑応答まとめ 1</a></li>
   </ul>
+  </details>
 
-  <h3><span class="num">2</span>行政・議会の資料</h3>
+  <details class="doc-banner">
+    <summary>
+      <span class="db-no en">2</span>
+      <span class="db-text"><b>行政・議会の資料</b><small>協定、水道局の資料、検査の計画など</small></span>
+      <span class="db-count">8件</span>
+      <span class="db-arrow" aria-hidden="true"></span>
+    </summary>
   <ul class="docs">
     <li><time>2026.04.01</time><a href="https://drive.google.com/file/d/1JmNNB_mjXP2S099U2_WFOcLAZfiLYBDE/view" target="_blank" rel="noopener">えべつの水ガイド（2026年4月版）</a></li>
     <li><time>2026.04</time><a href="https://drive.google.com/file/d/14BHYvXWvAFwsiEw-EAOpIS9iFrIwWxuB/view" target="_blank" rel="noopener">令和8年 江別市 水質基準項目 検査予定箇所図</a></li>
@@ -881,14 +921,23 @@
     <li><time>2024.12.02</time><a href="https://drive.google.com/file/d/1TSsAKbHJ8Rae4b4TXoJdcQm0dZnRjlra/view" target="_blank" rel="noopener">千歳市水道局と半導体企業の排水に関する協定</a></li>
     <li><time>—</time><a href="https://drive.google.com/file/d/1wb8Pba4YCuGinfyp1rUXObq0MX-4-72A/view" target="_blank" rel="noopener">千歳川における水質調査結果</a></li>
   </ul>
+  </details>
 
-  <h3><span class="num">3</span>PFASについて</h3>
+  <details class="doc-banner">
+    <summary>
+      <span class="db-no en">3</span>
+      <span class="db-text"><b>PFASについて</b><small>研究の説明書、シンポジウム、分析報告書など</small></span>
+      <span class="db-count">4件</span>
+      <span class="db-arrow" aria-hidden="true"></span>
+    </summary>
   <ul class="docs">
     <li><time>2026.04</time><a href="https://drive.google.com/file/d/1VXTfY0JHT37hrWTZYavViI2Aw3PXpGs5/view" target="_blank" rel="noopener">全日本民医連 PFAS研究の説明書（北海道版）</a></li>
     <li><time>2025.12.22</time><a href="https://drive.google.com/file/d/1nuUMT8P7AXpwWqUI0u6Giq1kM-YvTX-b/view" target="_blank" rel="noopener">江別での道民向けセミナー資料</a></li>
     <li><time>2025.11.16</time><a href="https://drive.google.com/file/d/1us29GUXYRrkq2_YkoKOT8Su54LULtvS8/view" target="_blank" rel="noopener">北海道科学シンポジウム「半導体産業（ラピダス）と環境問題（PFAS）」</a></li>
     <li><time>2025.10.17</time><a href="https://drive.google.com/file/d/1fw3Ilrn4jHymt1l1w51Wfvl7kQRTRF33/view" target="_blank" rel="noopener">水道水中PFAS分析報告書（農民連食品分析センター）</a></li>
   </ul>
+  </details>
+  <p class="center" style="margin-top:28px"><a class="btn" href="https://drive.google.com/drive/folders/1_0cF5ttwsxQL0vMqanwPZEjmlTF1KWG9?usp=sharing" target="_blank" rel="noopener">共有資料フォルダを開く</a></p>
 </section>
 
 <section id="contact">
