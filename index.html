@@ -436,11 +436,15 @@
 
   /* 折りたたみ */
   .fold { position: relative; }
-  .fold.closed { max-height: 900px; overflow: hidden; }
-  .fold.closed::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 140px;
-    background: linear-gradient(rgba(255,255,255,0), #fff); pointer-events: none;
+  .fold.closed {
+    max-height: 450px; overflow-y: auto; overscroll-behavior: contain;
+    border: 2px solid var(--line); border-radius: 18px; padding: 16px 14px 0;
+    -webkit-mask-image: linear-gradient(#000 calc(100% - 60px), transparent);
+            mask-image: linear-gradient(#000 calc(100% - 60px), transparent);
   }
+  .fold.closed.at-end { -webkit-mask-image: none; mask-image: none; }
+  .fold-hint { text-align: center; font-size: 12.5px; color: var(--sub); margin: 8px 0 0; }
+  .fold:not(.closed) + .fold-hint { display: none; }
   .fold-btn { border: 0; cursor: pointer; font-size: 15px; margin-top: 8px; }
 
 
@@ -672,6 +676,7 @@
   </table>
   </div>
   </div>
+  <p class="fold-hint">↕ 枠の中をスクロールできます</p>
   <p class="center"><button type="button" class="btn fold-btn" aria-expanded="false" aria-controls="history-fold">続きを見る</button></p>
 </section>
 
@@ -1060,6 +1065,7 @@
       set(open);
       if (!open) document.getElementById('history').scrollIntoView({behavior: 'smooth'});
     });
+    fold.addEventListener('scroll', () => fold.classList.toggle('at-end', fold.scrollTop + fold.clientHeight >= fold.scrollHeight - 4));
     // 絞り込みを使ったら全部見せる
     document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => set(b.dataset.filter !== 'all' || btn.getAttribute('aria-expanded') === 'true')));
   })();
