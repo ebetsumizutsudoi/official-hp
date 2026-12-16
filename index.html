@@ -228,6 +228,30 @@
   }
   @media (max-width: 600px) { .q-list li { padding: 18px 20px; gap: 14px; } .q-list li::before { font-size: 36px; } }
 
+
+  /* イベント */
+  .events { list-style: none; padding: 0; margin: 28px 0 20px; }
+  .event {
+    display: flex; gap: 22px; align-items: flex-start; margin: 0 0 14px;
+    background: var(--mint); border-radius: 24px; padding: 22px 24px;
+  }
+  .event-date {
+    flex: 0 0 5.2em; text-align: center; background: #fff; border-radius: 18px; padding: 10px 4px 8px;
+    font-family: var(--round); font-weight: 700; line-height: 1.2;
+  }
+  .event-date .y { display: block; font-family: var(--en); font-size: 12px; color: var(--sub); }
+  .event-date .md { display: block; font-family: var(--en); font-size: 26px; color: var(--green-dk); margin: 2px 0; }
+  .event-date .w { display: block; font-size: 12px; color: var(--sub); }
+  .event-body { flex: 1; min-width: 0; }
+  .event-org { font-size: 12px; color: var(--sub); margin: 0 0 2px; }
+  .event-title { font-family: var(--round); font-weight: 700; font-size: 17px; line-height: 1.6; margin: 0 0 6px; }
+  .event-meta { font-size: 14px; margin: 0; }
+  .event-meta a { font-size: 13px; }
+  .badge { display: inline-block; font-size: 11px; padding: 0 9px; border-radius: 999px; background: #fff; color: var(--green-dk); margin-left: 4px; vertical-align: 2px; font-family: var(--round); }
+  .event.past { display: none; }
+  .events-empty { display: none; text-align: center; color: var(--sub); }
+  @media (max-width: 600px) { .event { flex-direction: column; gap: 12px; padding: 18px; } .event-date { flex: none; align-self: flex-start; display: flex; align-items: baseline; gap: 8px; padding: 6px 14px; } .event-date .md { font-size: 20px; margin: 0; } }
+
   footer {
     padding: 48px 24px 40px; text-align: center;
     font-family: var(--round); font-weight: 700; font-size: 14px; color: #fff; letter-spacing: .12em;
@@ -242,6 +266,7 @@
   <nav class="nav" id="nav">
     <ul>
       <li><a href="#questions">私たちの問い</a></li>
+      <li><a href="#events">イベント</a></li>
       <li><a href="#about">私たちについて</a></li>
       <li><a href="#why">江別の水と千歳川</a></li>
       <li><a href="#history">これまでの動き</a></li>
@@ -280,6 +305,48 @@
     <li>そして良い関係を継続させる為にはどうすればよいと思いますか？</li>
   </ol>
   <p class="lead">市民・行政・企業・研究者、立場をこえて一緒に考えたいと思っています。<br>あなたの考えを<a href="#contact">お聞かせください</a>。</p>
+</section>
+
+<section id="events">
+  <p class="cap en">Events</p>
+  <h2>これからのイベント</h2>
+  <p class="lead" style="text-align:center">江別・札幌で予定されている、半導体工場やPFASに関わる催しです。<br>主催は集いではありません。参加の前に、主催者の最新の情報をご確認ください。</p>
+  <ul class="events">
+    <li class="event" data-end="2027-01-19">
+      <div class="event-date"><span class="y">2027</span><span class="md">1.19</span><span class="w">火 18:45〜</span></div>
+      <div class="event-body">
+        <p class="event-org">さっぽろ自由学校「遊」 連続講座 第4回</p>
+        <p class="event-title">ラピダスの操業は未来世代に何を残すのか？</p>
+        <p class="event-meta">講師：明日香壽川さん（東北大学）<br>会場：札幌・愛生舘ビル5F（Zoom併用）／単発 一般1,500円<br><a href="https://sapporoyu.org/2026/09/2948/" target="_blank" rel="noopener">詳細・申込（主催者のページ）</a></p>
+      </div>
+    </li>
+    <li class="event" data-end="2027-02-28">
+      <div class="event-date"><span class="y">2027</span><span class="md">2月</span><span class="w">日時未定</span></div>
+      <div class="event-body">
+        <p class="event-org">北海道 経済部 次世代半導体戦略室</p>
+        <p class="event-title">道民向けセミナー「次世代半導体とほっかいどうの未来」in 江別</p>
+        <p class="event-meta">会場：調整中<br><a href="https://www.pref.hokkaido.lg.jp/kz/zhs/262204.html" target="_blank" rel="noopener">開催情報（北海道のページ）</a></p>
+      </div>
+    </li>
+    <li class="event" data-end="2027-02-28">
+      <div class="event-date"><span class="y">2027</span><span class="md">2月</span><span class="w">日時未定</span></div>
+      <div class="event-body">
+        <p class="event-org">北海道 経済部 次世代半導体戦略室</p>
+        <p class="event-title">道民向けセミナー「次世代半導体とほっかいどうの未来」in 札幌</p>
+        <p class="event-meta">会場：DO-BOX EAST（北海道新聞社1階・予定）<br><a href="https://www.pref.hokkaido.lg.jp/kz/zhs/262204.html" target="_blank" rel="noopener">開催情報（北海道のページ）</a></p>
+      </div>
+    </li>
+    <li class="event" data-end="2027-02-16">
+      <div class="event-date"><span class="y">2027</span><span class="md">2.16</span><span class="w">火 18:45〜</span></div>
+      <div class="event-body">
+        <p class="event-org">さっぽろ自由学校「遊」 連続講座 第5回</p>
+        <p class="event-title">ラピダスをはじめとする日本の半導体産業社会を総括する</p>
+        <p class="event-meta">講師：藤原寿和さん（半導体研究会）<br>会場：札幌・愛生舘ビル5F（Zoom併用）／単発 一般1,500円<br><a href="https://sapporoyu.org/2026/09/2948/" target="_blank" rel="noopener">詳細・申込（主催者のページ）</a></p>
+      </div>
+    </li>
+  </ul>
+  <p class="events-empty">いま予定されているイベントはありません。</p>
+  <p class="note" style="text-align:center">2026年12月16日時点の情報です。</p>
 </section>
 
 <section id="about">
@@ -492,6 +559,14 @@
     const f = b.dataset.filter;
     items.forEach(li => li.classList.toggle('hidden', f !== 'all' && li.dataset.cat !== f));
   }));
+  const today = new Date(); today.setHours(0,0,0,0);
+  const evs = document.querySelectorAll('.event');
+  let shown = 0;
+  evs.forEach(ev => {
+    const end = new Date(ev.dataset.end + 'T23:59:59');
+    if (end < today) ev.classList.add('past'); else shown++;
+  });
+  if (!shown) document.querySelector('.events-empty').style.display = 'block';
 </script>
 </body>
 </html>
