@@ -108,8 +108,10 @@
     font-size: clamp(14px, 2.4vw, 19px); margin: 0 0 30px;
   }
   .hero-text { max-width: 34em; margin: 0 auto; text-align: left; font-size: 15px; letter-spacing: .08em; }
-  .hero-text ul { list-style: none; padding: 0; margin: .4em 0; }
-  .hero-text li::before { content: "●"; margin-right: .2em; }
+  .hero-quote {
+    font-family: var(--round); font-weight: 700; text-align: center;
+    font-size: clamp(16px, 2.8vw, 20px); letter-spacing: .02em; color: var(--green-dk); margin: 1.4em 0;
+  }
 
   /* セクション */
   main { max-width: 880px; margin: 0 auto; padding: 0 16px; }
@@ -254,11 +256,13 @@
   <p class="hero-en en">Starting with Awareness</p>
   <div class="hero-card">
     <h1>えべつの水を<br>考える集い</h1>
-    <p class="hero-sub">〜 千歳川の下流で暮らす市民として 〜</p>
+    <p class="hero-sub">〜 毎日飲む水のことだから 〜</p>
     <div class="hero-text">
-      <p>半導体企業の進出に伴って千歳川流域の開発が進むことによる水環境への影響は、千歳川の下流で生活用水を取水している江別市においては、暮らしに与える影響が最も大きいと予想されます。私たちは、江別市および周辺地域に暮らす市民の視点から、</p>
-      <ul><li>江別におけるこれまでの動き</li><li>今後の課題と対話のあり方</li></ul>
-      <p>を整理し、科学・行政・市民の間で共有することを目指しています。</p>
+      <p>江別市は、千歳川の下流で水道の水を取っています。<br>
+      その上流の千歳市では次世代半導体の工場の建設が進み、処理された排水が千歳川に流される計画です。</p>
+      <p class="hero-quote">「この水は、<wbr>これからも安心して飲めるのだろうか」</p>
+      <p>それは賛成か反対かより前に、毎日この水を飲んで暮らす人から自然に生まれる問いです。</p>
+      <p>私たちは、わかっていることと、まだわかっていないことを整理し、市民・行政・企業・研究者が同じテーブルで考えられる場をつくりたいと考えています。</p>
     </div>
   </div>
 </div>
